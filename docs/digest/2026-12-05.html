@@ -1,0 +1,1416 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>无人船学术速递 - 2026-12-05 完整详情</title>
+    </head>
+    <body style="font-family:'Segoe UI', Arial, sans-serif;color:#222;max-width:860px;margin:0 auto;padding:16px;">
+        <h2 style="margin:0 0 4px 0;">无人船学术速递 - 2026-12-05 (完整详情)</h2>
+        <p style="color:#666;margin:0 0 20px 0;">本次共 <strong>20</strong> 篇新论文, 含完整摘要/AI精读要点/中文翻译/BibTeX</p>
+        
+        <div id="2612.01935v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                1. <a href="http://arxiv.org/abs/2612.01935v1" style="color:#0b5cab;text-decoration:none;">AD-EnKF with Adaptive Inflation for Data-Driven State Estimation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Jordan Ramassamy, Sixin Zhang, Selime Gürol, Serge Gratton</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">stat.ML (Machine Learning (Statistics))</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.01935v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 14:41 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.01935v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.01935v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 6</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实里，想根据一连串不完整的记录同时猜出系统内部发生了什么、以后会怎么变，老办法里有个关键设置特别难调，调不好结果就差，反复试还很费时间。作者让这个设置自动跟着一起学，不再靠人手工反复试；结果表明，猜得一样准或更准，而且省了很多时间。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将EnKF的膨胀超参数与动力系统参数联合估计的自适应AD-EnKF框架。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 扩展AD-EnKF目标函数，在线性高斯系统中用平均场分析集合数趋于无穷时的渐近行为和全局最优解，并在小集合下用高维线性高斯与Lorenz 96系统做数值验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 小集合下状态估计精度与手调膨胀的AD-EnKF相当或更优，同时显著减少计算时间，说明将膨胀估计纳入数据驱动框架有助于大规模系统的状态估计。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Machine Learning (ML) strategies have recently been integrated with Data Assimilation (DA) methods to jointly estimate the states and dynamics of a parametric State-Space Model (SSM) from a sequence of observations. In this context, Chen, Sanz-Alonso and Willet [SIAM Journal on Mathematics of Data Science, 9 (2022) pp. 801-833] propose the AD-EnKF framework based on the Ensemble Kalman Filter (EnKF) algorithm in DA with better empirical performance than the Expectation-Maximization (EM) algorithm. However, the EnKF algorithm relies on an inflation hyper-parameter which is sensitive and computationally expensive to tune in practice. We extend the AD-EnKF objective function to jointly estimate the parameters of the dynamical system and the inflation. We first investigate the asymptotic behavior of the objective function as the ensemble size of EnKF tends to infinity using a mean-field approach in Linear-Gaussian systems, and then analyze its global optimal solutions to show the possibility of estimating the states accurately in a simplified setting. Under small ensemble size, we numerically show that our approach can achieve comparable or better <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> accuracy than the AD-EnKF with hand-tuned inflation in both high-dimensional Linear-Gaussian and non-linear Lorenz 96 systems, while significantly reducing the computational time. Finally, we conduct additional numerical experiments to complement the theoretical results in asymptotic regimes. These results indicate the potential of including the inflation estimation in the data-driven AD-EnKF framework to improve <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> for larger-scale systems in DA.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Ramassamy2026261201935,
+      title={AD-EnKF with Adaptive Inflation for Data-Driven State Estimation},
+      author={Jordan Ramassamy and Sixin Zhang and Selime Gürol and Serge Gratton},
+      year={2026},
+      eprint={2612.01935v1},
+      archivePrefix={arXiv},
+      primaryClass={stat.ML},
+      url={http://arxiv.org/abs/2612.01935v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2611.41698v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                2. <a href="http://arxiv.org/abs/2611.41698v1" style="color:#0b5cab;text-decoration:none;">Safe Autonomous Landing of Rocket-Like Vehicles: A CBF-governed Path Following Approach</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Pedro Santos, Joel Reis, Paulo Oliveira, Carlos Silvestre</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">math.OC (Optimization and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2611.41698v1 &nbsp;|&nbsp; 首发日期: 2026-11-30 17:32 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2611.41698v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2611.41698v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 6</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key path following</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        这篇论文想解决的是：火箭一样的飞行器在自动降落时，既要落到目标点，又绝不能偏离安全的下滑路线，否则可能撞地或失控。它的办法是把降落看成沿着一条预设路线往前走，平时按原计划推进，只有快要越界时才自动调整前进节奏。好处是计算简单，还能提前保证不越界，并且已经在真实飞行和仿真中验证过。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种仅调节预稳定系统路径参数最高阶导数的ECBF-QP框架，在满足下滑角约束的同时获得闭式解并保持预稳定系统稳定性。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 将着陆建模为路径跟随问题，设计饱和非线性路径跟随律与ECBF约束，通过二次规划仅在必要时修正路径参数推进，并理论分析安全到达条件。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该方法以牺牲最优性换取具形式化保证的闭式解，可在下滑角约束下实现安全着陆，并经含激进着陆场景的飞行实验和高保真蒙特卡洛仿真验证。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper addresses the safe autonomous landing of rocket-like vehicles under a glideslope constraint. The landing is formulated as a <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">path following</mark> problem, and the progression of the path parameter is used to enforce the constraint. We propose a framework in which only the highest-order time derivative of the path parameter of a pre-stabilized system is regulated through an Exponential Control Barrier Function (ECBF)-based quadratic program. The resulting quadratic program admits a closed-form solution and deviates from the nominal progression only when necessary to satisfy the ECBF condition. At the same time, the stability guarantees of the pre-stabilized system are preserved. For a thrust-vector controlled rocket-like vehicle, we design a saturated nonlinear <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">path following</mark> law and an ECBF for the glideslope constraint, and establish conditions under which the vehicle reaches the landing site without leaving the safe set. Compared to optimal guidance, our proposed method trades optimality for a closed-form solution with formal guarantees. Flight experiments on an in-house rocket-like aerial platform, including an aggressive landing scenario, and Monte Carlo simulations on a high-fidelity simulator validate the approach.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Santos2026261141698,
+      title={Safe Autonomous Landing of Rocket-Like Vehicles: A CBF-governed Path Following Approach},
+      author={Pedro Santos and Joel Reis and Paulo Oliveira and Carlos Silvestre},
+      year={2026},
+      eprint={2611.41698v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2611.41698v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.04255v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                3. <a href="http://arxiv.org/abs/2612.04255v1" style="color:#0b5cab;text-decoration:none;">Unified Constraint-Embedded Dynamic Inversion for Multi-Envelope Trajectory Tracking of Unmanned Airships</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Rongwei Liang, Mostafa Hassanalian</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.04255v1 &nbsp;|&nbsp; 首发日期: 2026-12-02 18:01 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.04255v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.04255v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        无人飞艇在刮风、设备能力有限、自身状态又容易互相影响的情况下，想按预定路线稳稳飞行很难；现有做法把不同限制分开管，容易出现顾此失彼。论文把这些限制放到一套统一的计算方式里，再据此安排飞艇受力和转向，好处是遇到阵风也能更稳地沿路线飞、不轻易越界，恢复也更快。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        无人飞艇按预定路线飞行时，遇到风、自身情况不清楚和动作能力有限，很容易偏出安全范围或动作过猛。论文把“不能偏太多、不能超出安全范围、不能转得太快”等要求放到一套规则里一起考虑，再据此决定该怎么出力和转向。这样在实际飞行中更能守住安全边界，刮风后也更快回到路线，动作还不容易超限。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 43 pages</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出复合障碍动态逆框架，将跟踪误差、输出包络与速率约束统一嵌入障碍坐标并映射为广义力/力矩输入。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在统一障碍坐标中设计可容许加速度指令，经非线性动态逆映射为力/力矩，并加入平滑自适应鲁棒项补偿有界集总扰动。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> Lyapunov分析证明约束集前向不变与渐近跟踪，六自由度仿真显示严格满足约束且执行有界，较基线阵风后位置误差更低、恢复更快、运动包络保持更严。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出复合障碍动态逆框架，将跟踪误差、输出包络和惯性速率约束统一嵌入障碍坐标，并保证其与广义力/力矩输入实现兼容。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在统一障碍坐标中设计可容许加速度指令，通过非线性动态逆映射为广义力/力矩，并加入平滑自适应鲁棒项补偿有界集总扰动，结合Lyapunov分析证明约束前向不变性与渐近跟踪收敛。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 六自由度阵风仿真表明该方法严格满足约束且执行器有界，相比输出障碍、跟踪误差障碍和安全制动比例微分基线，具有更低的阵风后位置误差、更快的瞬态恢复和更严格的运动包络保持。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper addresses constrained <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> of unmanned airships subject to strong dynamic coupling, model uncertainty, actuator admissibility requirements, and wind disturbances. Existing prescribed-performance, barrier-function, and safety-filter designs typically handle tracking-error constraints, physical state envelopes, and rate limits in separate layers, making it difficult to guarantee their compatibility with body-frame force and moment realization. To address this problem, a composite-barrier dynamic inversion framework is proposed. The method embeds tracking-error, output-envelope, and inertial-rate constraints into a unified barrier-coordinate representation, designs an admissible acceleration command in the transformed space, and maps it to generalized force and moment inputs through nonlinear dynamic inversion. In addition, a smooth adaptive robust term is designed to compensate for bounded lumped disturbances without requiring known disturbance magnitudes. Lyapunov analysis proves boundedness of the transformed states, adaptive estimate, acceleration command, and force/moment input, and establishes forward invariance of the original tracking-error, output, and rate constraint sets with asymptotic tracking convergence. Full six-degree-of-freedom simulations under transient gust disturbances show strict constraint satisfaction and bounded actuation. Compared with output-barrier, tracking-error-barrier, and safety-braked proportional-derivative baselines, the proposed controller shows lower post-gust position errors, faster transient recovery, and stricter maintenance of the prescribed motion envelopes.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Liang2026261204255,
+      title={Unified Constraint-Embedded Dynamic Inversion for Multi-Envelope Trajectory Tracking of Unmanned Airships},
+      author={Rongwei Liang and Mostafa Hassanalian},
+      year={2026},
+      eprint={2612.04255v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.04255v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2611.41776v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                4. <a href="http://arxiv.org/abs/2611.41776v1" style="color:#0b5cab;text-decoration:none;">Proprioceptive State Estimation for Lower-Limb Exoskeleton via Factor Graphs</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Vladyslav Havriutkin, Fabio Elnecave Xavier, Marine Petriaux, Frank Dellaert, Maegan Tucker</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2611.41776v1 &nbsp;|&nbsp; 首发日期: 2026-11-30 18:11 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2611.41776v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2611.41776v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        下肢外骨骼机器人在走路时，会因为承重变形、脚底打滑等情况，搞不清自己到底在哪、姿势怎么样，影响安全和稳定。研究把身上多种传感器的读数放在一起综合推算，并让脚底接触的判断随着受力实时调整，这样走路时就能更准地知道机器人整体位置和姿态，比常见简单算法更可靠。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        穿在腿上的助力机器在走路时，机身会被压得变形，脚底还可能打滑，几个测量部件给出的信息也会互相打架，结果它常常搞不清自己到底处在什么位置、朝向哪里。这项研究把这些测量信息放在一起统一校正，并根据脚底受力实时判断哪些数据更可信。这样机器在走路时能更准确地知道自己的位置和朝向，比简单直接的处理办法更可靠。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出基于因子图的下肢外骨骼状态估计器，并引入利用实时力遥测动态调整因子协方差的可概率接触建模以应对结构弯曲与足部打滑。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 融合十二个关节编码器、五个惯性测量单元和八个垂直力传感器，将状态估计构建为非线性平滑问题并在线调整接触因子协方差。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 动态行走实验以动作捕捉为真值，表明该方法可准确估计世界坐标系下机器人位姿并优于朴素扩展卡尔曼滤波。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出基于因子图的Atalante外骨骼状态估计器，并引入依据实时力遥测动态调整因子协方差的概率接触模型以应对未建模结构弯曲和脚底打滑。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 融合12个关节编码器、5个惯性测量单元和8个垂直力传感器的数据，构建非线性平滑因子图，并以运动捕捉真值在动态行走中验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 动态行走实验表明该方法能准确估计机器人在世界坐标系下的位姿，并优于朴素EKF方法。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Accurate <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> for exoskeletons is challenging due to significant load-induced mechanical deformations, multiple sensor modalities, and unpredictable contact slippage. Compared to traditional filtering techniques which suffer from marginalization and linearization errors, and purely data-driven methods which lack formal safety guarantees, factor graphs offer a robust alternative by framing estimation as a nonlinear smoothing problem. In this work, we propose a factor-graph-based state estimator for the Atalante exoskeleton that fuses measurements from twelve joint encoders, five inertial measurement units (IMUs), and eight vertical force sensors. To account for unmodeled structural bending and foot slippage, we introduce a probabilistic contact formulation that dynamically adjusts factor covariances using real-time force telemetry. Experimental validation during dynamic walking, benchmarked against motion capture ground truth, demonstrates that the proposed estimator provides accurate estimates of robot&#x27;s pose in a world frame, outperforming naive EKF approaches.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Havriutkin2026261141776,
+      title={Proprioceptive State Estimation for Lower-Limb Exoskeleton via Factor Graphs},
+      author={Vladyslav Havriutkin and Fabio Elnecave Xavier and Marine Petriaux and Frank Dellaert and Maegan Tucker},
+      year={2026},
+      eprint={2611.41776v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2611.41776v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.02311v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                5. <a href="http://arxiv.org/abs/2612.02311v1" style="color:#0b5cab;text-decoration:none;">Risk-Aware Off-Road Obstacle Avoidance With Coherent Gaussian-Process Sampling</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Nobuaki Aoki, Hojin Lee, Stefan Sosnowski, Sandra Hirche</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.02311v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 17:48 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.02311v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.02311v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        无人越野车在坑坑洼洼、情况不确定的地形上，既要绕开障碍，又得继续往前走；但车对地面会怎么反应常常猜不准，而且这种错误会越积越多，容易低估撞车风险。论文让车在预判未来一段路时，始终按同一套连贯的误差假设来算，而不是每一步随便换一套，并重点盯住最坏情况下的碰撞风险。好处是模拟中更少撞上障碍、更容易安全到达目标，而且计算速度足够快，能支持实时控制。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        野外自动驾驶车在坑坑洼洼、情况不明的土地上行驶时，既要躲开石头沟坎，又得继续往前走；但车子对下一步会不会打滑、会偏多少常常估计不准，错误越积越多就容易撞上。论文让电脑在规划路线时把这种“可能一直偏”的情况连贯地考虑进去，并重点防范最坏情况，所以能更稳地绕开障碍、跑到目标。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 17 pages, 6 figures. Submitted to IEEE Transactions on Control Systems Technology</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种风险感知MPPI控制器，通过连贯采样GP后验函数传播持续模型不确定性，并用CVaR聚合最大障碍净空不足风险。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在线用GP学习残差动力学，沿预测时域一致采样后验函数生成rollout，计算每个控制序列的最大障碍净空亏欠并以CVaR评估，结合选择性风险评估和可行性检查选择动作。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 高保真多体仿真中无碰撞到达率高于三个不确定性感知基线，且与逐步独立采样对比表明保持后验相关性会影响风险估计、控制选择与导航结果，平均计算时间68.6 ms可支持10 Hz控制。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种风险感知MPPI控制器，通过连贯GP后验函数采样传播残差动力学不确定性，并用CVaR聚合最大障碍间距亏损。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在线学习GP残差动力学，在预测时域内对每条控制序列进行连贯后验函数采样，计算各rollout的最大障碍间距不足并以CVaR评估风险，结合可行性检查选择动作。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 高保真多体仿真中无碰撞到达率优于三个不确定性感知基线；与逐步独立采样相比，保持后验相关性会改变风险估计、控制选择和导航结果；平均计算时间68.6 ms，支持10 Hz控制。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Autonomous off-road vehicles must avoid obstacles while maintaining progress despite uncertain terrain-dependent dynamics. Motion prediction errors can accumulate over a maneuver, making accurate uncertainty propagation essential for evaluating collision risk. Gaussian processes (GPs) can learn residual dynamics online and quantify model uncertainty. However, sampling residual errors independently at successive prediction steps can misrepresent the effects of persistent model errors on future trajectories. We propose a risk-aware model predictive path integral (MPPI) controller that propagates this uncertainty through coherent GP posterior-function sampling: each sampled residual dynamics function is evaluated consistently along the prediction horizon. For each evaluated control sequence, we compute the maximum obstacle-clearance shortfall in each sampled rollout and aggregate these losses using the conditional value at risk (CVaR). Selective risk evaluation limits computation, while feasibility checks guide action selection. In high-fidelity multibody vehicle simulations, the proposed controller achieves higher collision-free goal-reaching rates than three uncertainty-aware control baselines. Matched comparisons with stepwise-independent sampling show that preserving GP posterior dependence affects risk estimates, control selection, and navigation outcomes. The mean computation time is 68.6 ms on an NVIDIA RTX 2080 Ti, supporting 10-Hz control.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Aoki2026261202311,
+      title={Risk-Aware Off-Road Obstacle Avoidance With Coherent Gaussian-Process Sampling},
+      author={Nobuaki Aoki and Hojin Lee and Stefan Sosnowski and Sandra Hirche},
+      year={2026},
+      eprint={2612.02311v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.02311v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2611.40010v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                6. <a href="http://arxiv.org/abs/2611.40010v1" style="color:#0b5cab;text-decoration:none;">Encoder-only Efficient UAV Control and Obstacle Avoidance through Environmental Dynamics and Epistemic Surprisal</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Viet Dung Nguyen, Duc Tuan Vu, Huynh Thi Thanh Binh, Alexander Ororbia</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.AI (Artificial Intelligence)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2611.40010v1 &nbsp;|&nbsp; 首发日期: 2026-11-29 19:37 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2611.40010v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2611.40010v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        无人机在密集环境里飞行时，既要看清周围情况，又要算得快、省电，但现有办法常常要么反应快却说不清依据，要么计算太重、需要反复规划而耗电。论文提出一套只做判断、不额外还原画面的计算办法来理解环境变化，并且只在觉得情况出乎意料时才重新规划。好处是减少计算和重复规划，在省电的同时还能在杂乱环境里保持稳定飞行。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在障碍密集的地方飞小型无人机，既想及时看清周围、灵活避开障碍，又想省电省算力，但现有做法常常要么反应不够可靠，要么反复重算太费电。这篇论文把一套飞行控制办法做轻：只让系统学习周围环境会怎么变化，并据此判断什么时候才需要重新调整飞行姿势，而不是一直不停地重算。这样能在障碍多的环境里保持稳定飞行，同时减少计算和耗电。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 12 pages, 7 figures, 2 tables</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出仅编码器的世界动力学规划框架，并利用环境动力学推断的认知惊奇度实现事件触发式按需重规划。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 去除解码器，直接用可微环境目标优化仅编码器的潜表示，并基于预测的环境动力学计算认知惊奇度以触发重规划。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验表明该方法在保持与先进方法相当性能的同时提升计算效率并降低重规划频率。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出仅编码器的世界动力学规划框架，去除解码器并以可微环境目标直接优化，同时用认知惊异实现事件触发按需重规划。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 去掉解码器，直接以可微环境目标训练编码器学习环境动态的潜表示，并基于推断动态计算认知惊异来触发按需重规划。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验显示该方法在保持与先进方法相当性能的同时提升计算效率，并降低姿态指令推断频率。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Autonomous unmanned aerial vehicles (UAVs) that adaptively navigate dense environments face a fundamental trade-off between environmental awareness and computational efficiency. Although reactive, model-free reinforcement learning (RL) algorithms entail low-latency planning and suffer from a lack of predictability in the representation of environmental dynamics, resulting in black-box inference as well as unquantifiable state uncertainty. On the other hand, model-based RL algorithms often incur high computational overhead during both training and deployment. Moreover, both model-free and model-based RL require continuous re-planning at a high frequency, further worsening energy consumption and battery depletion. To address these challenges, we propose an efficient drone attitude planning framework driven by an encoder-only inference model: World-Dynamics-Based Planning (WDP). By removing the decoder entirely and optimizing the model directly using differentiable environmental objectives, our method reduces computational overhead while learning rich latent representations of the world. Furthermore, we introduce an efficient planning strategy that leverages the inferred environmental dynamics to compute an uncertainty quantity called epistemic surprisal. This enables event-triggered, on-demand re-planning, reducing the frequency of &#x27;attitude command&#x27; inference while preserving flight stability in cluttered environments. Empirical results demonstrate that our method improves computational efficiency while maintaining competitive performance compared to state-of-the-art.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Nguyen2026261140010,
+      title={Encoder-only Efficient UAV Control and Obstacle Avoidance through Environmental Dynamics and Epistemic Surprisal},
+      author={Viet Dung Nguyen and Duc Tuan Vu and Huynh Thi Thanh Binh and Alexander Ororbia},
+      year={2026},
+      eprint={2611.40010v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2611.40010v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2611.39343v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                7. <a href="http://arxiv.org/abs/2611.39343v1" style="color:#0b5cab;text-decoration:none;">Amortizing Object-Trajectory Tracking with a Differentiable Contact World Model</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Zhewen He, Junyi Hu, Jiazhao Liang, Haomian Huang, Shuaihang Yuan, Yi Fang</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2611.39343v1 &nbsp;|&nbsp; 首发日期: 2026-11-29 05:05 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2611.39343v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2611.39343v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人要学会很多需要碰触物体的灵巧动作时，常常每学一个新任务都得从头反复试错，既费时间又费力气。这篇论文的办法是让机器人先掌握一套能提前判断“碰一下会怎样”的本事，再让同一个机器人学会把物体沿着指定路线移动，这样就不用每个任务都重新练。好处是学得更快、更省训练次数，而且学到的本事还能用到没见过的物体和真实机械臂上。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        教机械臂学会大量需要碰触、推拉的动手技能很费时费力，每学一个新任务往往要重新训练一次，成本会随任务数量不断增加。这项研究把“让物体沿着指定路线移动”当作一个通用任务来学，用一个能提前预判碰触效果的电脑模型来指导训练，因此一次训练能覆盖很多路线，学新路线更快，也能用在没见过的物体和真实机械臂上。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 19 pages, including supplementary material</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 ObjMimic，将操作建模为物体轨迹模仿，并用可微分接触世界模型与可靠性门控解析策略梯度来摊销跨大量轨迹的策略学习。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于部分点云构建摩擦锥约束冲量的接触斑块世界模型，结合程序生成轨迹和从人-物交互视频恢复的6-DoF物体运动，并用可靠性门控在接触过渡附近控制解析策略梯度训练单一策略。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该方法在大量轨迹上达到78.2%的跟踪成功率，在相同成功率下所需模拟器步数比PPO少12.7倍，训练成本随轨迹数增长更慢，并能跟踪未见物体轨迹及迁移到真实机械臂。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 ObjMimic，用带可靠性门控的可微接触面片世界模型与解析策略梯度，将物体轨迹模仿策略学习摊销到海量轨迹上。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于部分点云构建接触面片世界模型，以摩擦锥约束冲量耦合接触，并用学习到的可靠性门控控制接触转换附近的解析策略梯度；轨迹来自程序生成器和人-物交互视频恢复的 6-DoF 物体运动。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> ObjMimic 达到 78.2% 的轨迹跟踪成功率，在相同模拟器中匹配固定目标成功率所需模拟器步数比 PPO 少 12.7 倍，训练成本随轨迹数增长更慢且主要随不同接触模式数增长，并能跟踪未见物体轨迹并迁移到真实机械臂。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Teaching a robot arm a large library of contact-rich skills typically requires repeated model-free reinforcement learning, whose cost grows with every new task. We cast manipulation as object-trajectory imitation, where a single policy must make an object follow a target 6-DoF trajectory, and ask whether one differentiable world model can amortize policy learning across tens of thousands of such trajectories. We introduce ObjMimic, whose contact-patch world model operates on partial point clouds and couples contacts through friction-cone-constrained impulses. A learned reliability gate controls analytic policy gradients near contact transitions, without requiring a differentiable simulator. Trajectories are drawn from a procedural generator with controlled contact regimes and from 6-DoF object motions recovered from human-object interaction videos. On these trajectories, ObjMimic reaches 78.2% tracking success and matches a fixed target success rate with 12.7 times fewer simulator steps than PPO in the same simulator, and its training cost grows far more slowly with the number of trajectories than that of PPO, rising mainly with the number of distinct contact regimes. The resulting policy tracks trajectories of unseen objects and transfers to a real arm.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{He2026261139343,
+      title={Amortizing Object-Trajectory Tracking with a Differentiable Contact World Model},
+      author={Zhewen He and Junyi Hu and Jiazhao Liang and Haomian Huang and Shuaihang Yuan and Yi Fang},
+      year={2026},
+      eprint={2611.39343v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2611.39343v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.06052v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                8. <a href="http://arxiv.org/abs/2612.06052v1" style="color:#0b5cab;text-decoration:none;">Scalable Transformer Tap Estimation for Realistic MV/LV Distribution Networks</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Senne Stieners, Mohamed Numair, Marta Vanin</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.06052v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 16:48 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.06052v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.06052v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 2</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        电网公司数据库里变压器的档位记录经常缺失、过时或记错，导致后续对电网运行状况的判断不准。这篇论文把档位和电网运行状态放在一起，用现有电表数据一次性推算出来；这样不仅算得比较准、速度快、抗干扰，还能帮助电网公司判断现有电表数据够不够用。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中的痛点是，供电公司数据库里记录的变压器档位经常缺失、过时或不对，这会让人们对电网电压等情况判断不准，连后面的监控和控制也受影响。它想到的办法是利用用户电表等测量数据，把这些档位和电网运行情况放在一起反推出来，并比较了几种找档位的方式。这样做的好处是档位估得更准、算起来更省力、对干扰更稳，档位修正后电压判断更可靠，也能帮供电公司看清现有测量设备够不够用。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 20 pages, 7 figures, 5 tables</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出基于状态向量增广的可扩展变压器分接头估计方法，将分接头作为连续变量与网络状态联合估计，并给出离散变体。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在真实不平衡配电网中构建单次状态估计，将变压器分接头增广为连续或离散变量，并与暴力搜索和贪心搜索在含30台变压器的多测量条件下进行对比。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 连续法在客户级智能电表数据可用时精度高、计算量低且抗噪，离散法（尤其以连续解热启动）在多数场景精度最高但计算成本显著更高，校正分接头可明显降低电压幅值估计误差并提升电压越限检测可靠性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种基于状态向量增广的可扩展变压器分接头估计方法，将分接头作为连续变量与网络状态统一估计，并给出离散变体。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在单次状态估计中把变压器分接头增广为连续状态变量，构造离散版本并可用连续解热启动，在含30台变压器的真实不平衡配电网多种测量条件下与暴力搜索和贪婪搜索对比。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 有用户级智能电表测量时连续法精度高、计算量低且抗噪，离散法尤其热启动后在多数场景最准但计算成本更高；修正分接头能显著降低电压幅值估计误差并改善电压越限检测，还可帮助评估现有测量基础设施是否足够。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Transformer tap positions are critical parameters in medium-voltage/low-voltage distribution system analysis, yet the positions recorded in utility databases are often missing, outdated, or incorrect. This degrades the accuracy of distribution system <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> and weakens the reliability of downstream monitoring and control applications. This paper proposes a scalable tap estimation method for realistic unbalanced distribution networks based on state vector augmentation: the transformer taps are added as continuous variables to a single <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> problem and estimated together with the network state. A discrete variant is also formulated, and both are compared with brute-force and greedy search methods on a realistic Australian distribution network with 30 transformers, under multiple measurement conditions. The continuous method achieves high tap estimation accuracy when customer-level smart meter measurements are available, with substantially lower computational effort and robustness to noise. The discrete variant, particularly when warm-started with the continuous solution, achieves the highest accuracy in most scenarios at a considerably higher computational cost. Correcting the tap positions substantially reduces voltage magnitude estimation errors and improves the reliability of voltage limit violation detection. This allows utilities to assess whether their present measurement infrastructure is sufficient to identify the tap positions.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Stieners2026261206052,
+      title={Scalable Transformer Tap Estimation for Realistic MV/LV Distribution Networks},
+      author={Senne Stieners and Mohamed Numair and Marta Vanin},
+      year={2026},
+      eprint={2612.06052v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.06052v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.05098v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                9. <a href="http://arxiv.org/abs/2612.05098v1" style="color:#0b5cab;text-decoration:none;">Behavior-aware Hybrid Planning and Control Method for Space Robot-Structure Systems with Vibration Suppression</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Le Zhang, Junhui Liu, Hanlin Dong, Zhiqiang Ma, Panfeng Huang</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.05098v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 06:49 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.05098v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.05098v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 2</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在太空里用机械臂组装大型结构时，机械臂一动，连接的结构就容易跟着晃，既想动作快又想让晃动小，很难同时做到。这篇论文让规划动作的“大脑”和负责稳定执行的“调节器”配合起来，提前选一条既避开障碍又又能从源头上减少晃动的路线，再在运行中主动把多余的能量压下去。这样做的实际好处是，结构残余晃动明显变小，同时还能比较准确地按预定路线完成任务，即使实际情况和模型有偏差也较稳。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在太空里组装大型设备时，机械臂一动，连着的轻软结构就容易跟着晃，动作快和晃得少很难同时做到。研究者让一个会从经验中学习的程序提前规划动作，再用一个会自动调节的控制办法稳住运动，结果既能躲开障碍、跟准路线，又能大幅减少晃动。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 14 pages, 12 figures, submitted to IEEE TAES</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种行为感知的规划与控制混合框架，将基于深度强化学习的规划器与自适应反馈最优控制器统一起来，以同时兼顾避障、轨迹跟踪和振动抑制。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用深度强化学习智能体作为全局决策者生成可利用机器人—结构耦合效应的轨迹，并在执行阶段通过一步动力学预测将在线增益调节构造为凸优化问题，由自适应反馈最优控制器主动耗散能量。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值仿真表明，该框架在模型不确定性下保持精确轨迹跟踪的同时，显著降低了残余振动能量。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种行为感知的规划与控制混合框架，将深度强化学习规划器与自适应反馈最优控制器统一起来，主动利用刚柔耦合效应抑制振动。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 由深度强化学习智能体作为全局决策者生成兼顾避障与振动源头抑制的轨迹，执行阶段用自适应反馈最优控制器通过一步动力学预测的凸优化在线调节增益，作为物理约束下的主动阻尼器。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值仿真表明该框架在模型不确定性下保持精确轨迹跟踪，同时显著降低残余振动能量。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Large-scale on-orbit assembly tasks present significant challenges for space robot-structure systems (SRSS) due to the inherent strong coupling between rigid manipulator motion and flexible structural dynamics. Conventional decoupled strategies often struggle to reconcile the conflict between agile maneuvering and vibration suppression. To address this, this paper proposes a unified behavior-aware hybrid framework that seamlessly integrates intelligent planning with robust control. The architecture synergizes a deep reinforcement learning (DRL)-based planner with an adaptive feedback optimal controller (AFOC). Acting as a global decision-maker, the DRL agent proactively synthesizes trajectories that exploit the robot-structure coupling effects, simultaneously satisfying <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark> constraints and suppressing oscillations at the source. At the execution stage, the AFOC functions as a physically constrained ``active damper&#x27;&#x27;. By formulating online gain tuning as a convex optimization problem with one-step dynamics prediction, it guarantees rigorous stability and robustly dissipates energy from unmodeled disturbances. Numerical simulations validate that the proposed framework achieves a drastic reduction in residual vibration energy while maintaining precise <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> under model uncertainties.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Zhang2026261205098,
+      title={Behavior-aware Hybrid Planning and Control Method for Space Robot-Structure Systems with Vibration Suppression},
+      author={Le Zhang and Junhui Liu and Hanlin Dong and Zhiqiang Ma and Panfeng Huang},
+      year={2026},
+      eprint={2612.05098v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.05098v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.06035v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                10. <a href="http://arxiv.org/abs/2612.06035v1" style="color:#0b5cab;text-decoration:none;">A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Walter Iran Amador Valenzuela, Bo Zhou, Meng Cheng Lau</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.06035v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 16:40 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.06035v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.06035v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        这篇论文想解决的是：让小型机器人在车上电脑能力有限的情况下，也能自己认路、看懂交通标志、躲开障碍并完成城市赛道任务。它的办法是把传统的看车道和避障方法与一种轻量的智能图像识别方法结合起来，再用一套分步骤的决策规则协调各种动作，并实时控制转向。好处是只靠车上普通计算资源和单个摄像头就能跑起来，平均每秒处理约十四张半画面，还能成功完成导航任务。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        小型机器人自己开车时，既要看清车道、认出交通标志、躲开障碍，又常受限于机器本身的计算能力，容易出现看错或反应不过来。作者把简单的找车道、找障碍办法和一个不太吃机器能力的认标志办法配合起来，只用普通摄像头画面就能让机器自己找路前进，而且在标志被挡住、光线变化或拍摄角度不理想时也能比较稳。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: The paper was accepted at FIRA World Summit 2026, Markham, ON, Canada. https://events.avisengine.com/conferences/summit26</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种轻量混合视觉框架，将经典车道与障碍物检测、YOLOv8n交通标志识别、分层有限状态机协调和PD转向控制集成于嵌入式平台。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于AGILEX LIMO平台，仅使用RGB-D相机的RGB流，结合经典视觉检测车道和障碍、YOLOv8n识别交通标志、分层有限状态机协调行为，并由PD控制器生成实时转向指令，同时比较AprilTag与YOLO标志识别效果。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 系统仅依赖车载CPU即达到平均14.5 FPS并成功完成FIRA风格环境自主导航；YOLO方法虽几何精度不及AprilTag，但在部分遮挡、光照变化和非理想视角下更鲁棒。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种面向嵌入式平台的轻量混合视觉框架，将经典车道与障碍检测、YOLOv8n交通标志识别、分层有限状态机和PD控制相结合。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于AGILEX LIMO平台，仅使用RGB-D相机的RGB流，在板载CPU上融合经典视觉、YOLOv8n、分层有限状态机与PD控制器，并对比AprilTag和YOLO的标志识别表现。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 系统达到平均14.5 FPS并完成FIRA风格环境中的自主导航，且YOLO在部分遮挡、光照变化和非理想视角下更鲁棒，表明轻量深度学习与经典视觉结合适合嵌入式自动驾驶应用。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Autonomous driving remains a challenging problem in mobile robotics due to the need for reliable perception, decision making, and control under limited computational resources. This paper presents a lightweight hybrid vision framework for autonomous driving in the FIRA Urban Challenge using the AGILEX LIMO platform. The proposed system combines classical computer vision techniques for lane and obstacle detection with a YOLOv8n-based traffic sign recognition module. A hierarchical finite state machine architecture coordinates line following, junction handling, traffic sign interpretation, and <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark>, while a proportional-derivative controller generates real-time steering commands. To evaluate the suitability of learning-based perception for embedded robotic platforms, a comparative study between AprilTag and YOLO-based traffic sign recognition was conducted. Experimental results demonstrate that although AprilTags provide superior geometric accuracy, the YOLO-based approach offers greater robustness under partial occlusion, varying illumination conditions, and non-ideal viewing angles. Operating entirely on onboard CPU resources using only the RGB stream from an RGB-D camera, the proposed framework achieved an average processing rate of 14.5 FPS while successfully performing autonomous navigation tasks in FIRA-style environments. The results demonstrate that combining lightweight deep learning with classical vision methods provides an effective solution for embedded autonomous driving applications.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Valenzuela2026261206035,
+      title={A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge},
+      author={Walter Iran Amador Valenzuela and Bo Zhou and Meng Cheng Lau},
+      year={2026},
+      eprint={2612.06035v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.06035v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.05069v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                11. <a href="http://arxiv.org/abs/2612.05069v1" style="color:#0b5cab;text-decoration:none;">CAMEO: Context-Aware Multimodal End-to-End Optimal Control</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Tianyu Zhou, Zihao Liang, Zehui Lu, Shunan Yin, Shaoshuai Mou</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.05069v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 06:17 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.05069v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.05069v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中，让机械手或自动驾驶车辆在复杂环境里既按人的意图做事、又绝不违反安全规则很难；过去靠看人操作来学的办法，常把机器真实会怎么动和安全底线弄丢，换个场景就不稳。它让人看人做事的视频、当前要做什么和机器现在的情况来打分，再在每一步按机器真实会怎么动、哪些事绝对不能做来挑选动作，好处是学得快、动作稳，遇到新规矩或障碍不用重新学也能避开，而且反应很快。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实里，让机器人或汽车自己做事时，常常很难同时做到看懂现场、按真实物理规律行动、又不碰安全红线，换个环境往往还得重新学。这篇论文让机器先从人做示范中学会判断什么样的动作算好，再让一套按真实规律和安全规则逐步推演的办法来挑动作，还用更省力的方式把两边配合起来。好处是动作选得又快又稳，遇到新的安全要求或障碍物时不用重新学习也能应付。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 CAMEO，将视觉、任务与系统上下文条件化的多模态目标函数学习嵌入保持解析动力学与显式约束的基于模型求解器，并用梯度生成器实现端到端训练。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过示范学习以视觉观测、任务上下文和系统信息为条件的轨迹目标，采用采样优化经模型推演评估目标生成控制序列，并用梯度生成器高效计算解析轨迹梯度以端到端训练。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在 LIBERO 与 Waymo Open Dataset 上验证，操作与自动驾驶推理频率分别达 27.6 Hz 和 221 Hz，并可零样本适应变化约束与避障而无需重训练。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出CAMEO框架，从示范中学习任务目标函数，并将其嵌入严格保留解析系统动力学与显式约束的基于模型求解器中，同时支持以视觉观测、任务上下文和系统信息为条件的轨迹评估。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用采样优化通过模型滚动与目标评估生成控制序列，并设计梯度生成器高效计算解析轨迹梯度，实现目标函数的端到端训练，避免Hessian计算及控制-Hessian可逆性要求。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在LIBERO和Waymo Open Dataset上验证，操控与自动驾驶推理频率分别达27.6 Hz和221 Hz，并展示出对变化约束和避障的零样本适应能力。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper proposes Context-Aware Multimodal End-to-End Optimal Control (CAMEO), a framework that learns task objective functions from demonstrations while embedding them within a model-based solver that rigidly preserves analytical system dynamics and explicit constraints. The learned objective evaluates trajectories conditioned on visual observations, task context, and system information. Sampling-Based Optimization generates control sequences through model rollouts and objective evaluations, avoiding repeated differentiation of the multimodal objective during trajectory optimization. To train the objective end-to-end, we develop a Gradient Generator that efficiently computes analytical trajectory gradients without Hessian computations or a control-Hessian invertibility requirement. The proposed framework is validated on the LIBERO benchmark and the Waymo Open Dataset. The run-time inference frequency is 27.6 Hz for manipulation and 221 Hz for autonomous driving. The experiments also demonstrate zero-shot adaptability to varying constraints and <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark> without retraining.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Zhou2026261205069,
+      title={CAMEO: Context-Aware Multimodal End-to-End Optimal Control},
+      author={Tianyu Zhou and Zihao Liang and Zehui Lu and Shunan Yin and Shaoshuai Mou},
+      year={2026},
+      eprint={2612.05069v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.05069v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.04944v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                12. <a href="http://arxiv.org/abs/2612.04944v1" style="color:#0b5cab;text-decoration:none;">Delay-Robust Tracking Control of Quadruped Robots via Adaptive Error Bounds</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Gerardo Flores</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.04944v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 04:07 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.04944v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.04944v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        让四条腿的机器狗按指令走路时，常常会因为反应慢、动作跟不上或者被推一下而走歪、晃动。作者想出的办法是给它设定一个会根据情况自动调整的“允许偏差范围”，而不是死盯一个固定范围。这样它既能跟得更准、少抖动，也能更好地扛住反应延迟和外界干扰。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 12 pages, 10 figures, 5 tables. Supplementary video: https://youtu.be/YFgnZEeLSWc</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种自适应误差边界的障碍李雅普诺夫函数控制方法，联合扩展高增益观测器估计扰动，通过调节误差边界而非让屏障增益过度增大，从而保证反馈增益有界并获得显式时延裕度。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用障碍李雅普诺夫函数控制器与扩展高增益观测器进行扰动估计，并在MuJoCo仿真、机器人模拟器及Unitree Go2 PRO的WebRTC实验中进行验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在最高0.9 m/s速度下实现厘米级跟踪精度，在指令脉冲和物理扰动下表现出与比例反馈相当的时延鲁棒性，同时减小跟踪偏差并避免固定边界控制中的振荡。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Commercial quadruped robots such as the Unitree Go2 provide a body-velocity interface that simplifies <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> but leaves the underlying locomotion dynamics largely unknown. To address gait-induced delays, input limitations, and disturbances, we develop a barrier Lyapunov function (BLF) controller combined with an extended high-gain observer for disturbance estimation. The key idea is to adapt the tracking error bound rather than allow the barrier gain to grow excessively. We establish prescribed-bound tracking in the delay-free case and show that adapting the bound keeps the feedback gain bounded, yielding an explicit delay margin. Simulations in MuJoCo with a learned locomotion policy reveal how gait-induced delays limit the observer bandwidth, while a robot emulator reproducing the measured locomotion response and communication latency demonstrates the limitations of fixed-bound BLF control. Experiments on a Unitree Go2 PRO commanded over WebRTC demonstrate centimeter-level tracking accuracy at speeds up to 0.9 m/s. Under command pulses and physical disturbances, the proposed controller exhibits delay robustness comparable to proportional feedback while reducing tracking deviations and avoiding the oscillations observed with conventional fixed-bound BLF control.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Flores2026261204944,
+      title={Delay-Robust Tracking Control of Quadruped Robots via Adaptive Error Bounds},
+      author={Gerardo Flores},
+      year={2026},
+      eprint={2612.04944v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.04944v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.04860v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                13. <a href="http://arxiv.org/abs/2612.04860v1" style="color:#0b5cab;text-decoration:none;">QLIMB: End-to-End Whole-Body Control for Quadruped Loco-Manipulation and Balance on Complex Terrains</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Quancheng Qian, Peng Zhai, Zonghao Zhang, Long Yang, Yujie Xiong, Yuqi Li, Yueqi Zhang, Kangmai Hu, Mingyu Liu, Lihua Zhang</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.04860v1 &nbsp;|&nbsp; 首发日期: 2026-12-03 02:43 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.04860v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.04860v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        小型四足机器人装上机械臂后，在坑洼不平的地方一边走一边干活很容易站不稳，动作也不准。研究团队让机器人把走路和干活时感受到的信息灵活地合在一起学，一套办法就能根据情况切换，还能自动用腿和胳膊配合保持平衡。这样它在复杂地形上既能稳稳走，也能比较稳地完成抓取等操作。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        带小手臂的小型四脚机器人，在坑洼、斜坡等地方一边走一边干活时，常常站不稳，手头动作也容易做不准。这篇论文想出的办法，是让机器人根据当下情况自动在“走稳”和“稳稳操作”之间融合信息、顺滑切换，而不是只顾一头。这样它在乱石、斜坡等地方既能走得稳，也能停下来或边走边稳稳地操作，动作切换更顺。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Accepted for IEEE Robotics and Automation Letters (RA-L)</p>
+                <p style="margin:4px 0;color:#777;font-size:13px;">期刊/会议信息: IEEE Robotics and Automation Letters, Vol. 11, No. 9, pp. 10633-10640, September 2026</p>
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出面向小型四足机械臂的端到端全身控制框架QLIMB，其核心是潜在信念混合机制，可自适应融合模式特定状态表征，在统一策略中解耦运动与操作的状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用端到端全身控制策略，引入潜在信念混合机制融合不同模式的状态表征，并联合学习运动与操作行为。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 真实实验表明，QLIMB能使小型四足机械臂在复杂地形上实现稳健运动与稳定操作，并表现出腿臂协调和内在自平衡能力。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出面向小型四足机械臂的端到端全身控制框架 QLIMB，其核心是潜在信念混合机制，可自适应融合模式特定状态表示，在统一策略中解耦运动与操作的状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用学习型端到端全身控制技术路线，引入潜在信念混合机制融合不同模式的状态表示，并联合训练移动与操作能力，在真实复杂地形中验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 真实世界实验表明，小型四足机械臂可在挑战性地形上实现稳健移动和稳定操作，并表现出腿臂协调与操作过程中的自平衡能力。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Equipping quadruped robots with manipulators significantly expands their operational workspace. However, for small-scale systems constrained by limited joint torques, achieving robust whole-body control on unstructured terrains remains a substantial challenge. Existing learning-based methods often face an inherent trade-off between locomotion stability and manipulation dexterity: traversing terrains introduces continuous base perturbations that constantly disturb state observations, significantly disrupting precise manipulation learning, whereas training exclusively on flat ground fails to yield robust locomotion skills for unstructured environments. To address these challenges, we propose QLIMB, a novel end-to-end whole-body control framework tailored for small-scale quadruped manipulators. We introduce a latent belief mixing mechanism that adaptively fuses mode-specific state representations to decouple <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> for agile locomotion and stable manipulation within a unified policy, enabling seamless transitions between mobility and interaction modes. Furthermore, the policy exhibits emergent leg-arm coordination, ensuring smooth postural adaptations and intrinsic self-balancing during manipulation. Extensive real-world experiments demonstrate that QLIMB enables small-scale quadruped manipulators to achieve robust locomotion and stable manipulation on challenging terrains.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Qian2026261204860,
+      title={QLIMB: End-to-End Whole-Body Control for Quadruped Loco-Manipulation and Balance on Complex Terrains},
+      author={Quancheng Qian and Peng Zhai and Zonghao Zhang and Long Yang and Yujie Xiong and Yuqi Li and Yueqi Zhang and Kangmai Hu and Mingyu Liu and Lihua Zhang},
+      year={2026},
+      eprint={2612.04860v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.04860v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.03626v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                14. <a href="http://arxiv.org/abs/2612.03626v1" style="color:#0b5cab;text-decoration:none;">KPG: Kalman Policy Gradient</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Hossein Abdi, Parsa Ghezelbash, Angelo Cangelosi, Mingfei Sun</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.AI (Artificial Intelligence)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">stat.ML (Machine Learning (Statistics))</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.03626v1 &nbsp;|&nbsp; 首发日期: 2026-12-02 11:10 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.03626v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.03626v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        训练机器人或智能体完成连续动作时，调整控制动作的规则往往要反复进行非常费劲的计算，既慢又耗资源。这篇论文把这件事改成一边训练一边修正估计，像导航不断校准位置一样，不必每次都大算特算。好处是训练更省算力、更稳定，在多个模拟机器人任务上表现不输甚至超过常用方法。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        训练机器人学会复杂动作时，调整动作规则往往需要反复做很重的计算，速度慢、还费试错数据。这篇论文把调整过程变成不断修正一个内部估计，边训练边更新，不用每次都从头算大账。好处是更省计算、更稳，在多个模拟机器人任务里效果不输甚至超过常见强方法。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出KPG，将策略更新建模为递归状态估计问题，利用Kalman滤波递推维护逆预条件矩阵而无需显式求逆，并证明其更新方向等价于自然策略梯度。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于Kalman滤波递推在线估计逆预条件矩阵以执行自然策略梯度更新，并在MuJoCo基准上与TRPO、PPO、K-FAC和Diagonal Fisher等基线比较。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 理论上提供O(ε^{-2})平稳收敛与O(ε^{-3})全局收敛保证，实验中稳定优于或匹配强基线，表明递归Kalman预条件是一种高效的自然策略梯度优化路径。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出KPG，将策略更新建模为递归状态估计，用Kalman滤波递推维护逆预条件矩阵估计而无需显式矩阵求逆，并证明其更新方向等价于NPG。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于Kalman滤波递归估计逆预条件矩阵，将其嵌入策略梯度优化，并在MuJoCo基准上与TRPO、PPO、K-FAC和Diagonal Fisher等基线比较。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 理论上给出O(ε^(-2))的稳定点样本复杂度和O(ε^(-3))的全局收敛保证，实验中在MuJoCo上稳定优于或匹配强基线。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        We introduce \textbf{Kalman Policy Gradient (KPG)}, a novel policy optimization algorithm that formulates policy updates as a recursive <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> problem. By leveraging the Kalman filtering recursion, KPG maintains a running estimate of the inverse preconditioner matrix without explicit matrix inversion. We prove rigorously that the resulting updates are mathematically equivalent to the Natural Policy Gradient (NPG) direction. On the theoretical side, we establish stationary convergence guarantees with a sample complexity of $\mathcal{O}(\varepsilon^{-2})$ to reach an $\varepsilon$-stationary point, which matches standard rates for both PG and NPG methods. Furthermore, under standard regularity assumptions, we provide global convergence guarantees with a sample complexity of $\mathcal{O}(\varepsilon^{-3})$, which matches NPG and improves over vanilla PG by one order of magnitude. Empirically, we evaluate KPG on a diverse set of MuJoCo benchmarks. KPG consistently outperforms or matches strong baselines, including TRPO, PPO, K-FAC, and Diagonal Fisher, which demonstrates that recursive Kalman-based preconditioning offers a principled and computationally efficient path to natural gradient policy optimization.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Abdi2026261203626,
+      title={KPG: Kalman Policy Gradient},
+      author={Hossein Abdi and Parsa Ghezelbash and Angelo Cangelosi and Mingfei Sun},
+      year={2026},
+      eprint={2612.03626v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.03626v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.03194v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                15. <a href="http://arxiv.org/abs/2612.03194v1" style="color:#0b5cab;text-decoration:none;">PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Zhuding Liang, Tianyi Yan, Xingtai Gui, Jikai Wang, Jiahao Gong, Feiyang Tan, Cheng-zhong Xu, Jianbing Shen</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.03194v1 &nbsp;|&nbsp; 首发日期: 2026-12-02 05:32 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.03194v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.03194v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现在自动驾驶系统学“往哪儿开”时，常常只追求路线看起来对，却不管车实际能不能跟得上，结果给出的动作可能太猛，车根本执行不了。论文提出一种像外挂一样的纠正办法，只在动作超出车辆和路面能力时轻轻拉回来，不硬改整套系统，也不乱压正常驾驶，从而让规划更贴近实际可执行，开起来更稳、跟踪更好。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        有些路线看着没问题，但真让车去走，可能要猛地加速或打方向，车子根本做不到；换一种车或路面也会不一样。这篇论文的办法是在不折腾原有系统的情况下，给路线加一道“能不能做到”的检查，只纠正超出车辆和路面能力的那一小部分，正常该灵活的地方不压制。这样车给出的路线更容易真的执行，方向和油门不容易顶到极限，跟着路线走得更稳，整体表现也更好。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Project Page: https://lensfa-lzd.github.io/PACR/</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出即插即用的物理感知约束正则化框架，将轨迹运动与执行需求归一化到统一可行性边界，并仅惩罚局部越界。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过解析重建运动与执行需求并按目标车辆—道路能力归一化，构建统一可行性边界，选择性惩罚局部违规，并建立多车辆平台与路面摩擦条件的闭环基准。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在Bench2Drive-PACR和NAVSIM上减少物理违规与控制器饱和，提升轨迹跟踪和驾驶得分。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出即插即用的物理感知约束正则化框架，通过归一化重构的运动与执行需求建立统一可行性边界ρ=1，并仅惩罚局部越界，以桥接规划到执行差距。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 解析重构轨迹的运动与执行需求，按目标车辆—道路能力上限归一化，选择性惩罚局部越界；构建覆盖多车辆平台和路面摩擦的Bench2Drive-PACR，并在其与NAVSIM上评测。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验表明PACR降低物理越界与控制器饱和，将规划可行性转化为更优轨迹跟踪和更高驾驶得分。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Imitation learning teaches end-to-end autonomous driving planners where to go, but does not force their predicted motions to stay within vehicle and road capabilities. Consequently, geometrically accurate trajectories can still demand accelerations or steering actions that the execution system cannot realize. Existing remedies are typically architecturally intrusive and environment-rigid, altering inference pipelines while overlooking varying vehicle platforms and road friction. To bridge this planning-to-execution gap, we propose PACR (Physics-AwareConstraintRegularization), a plug-and-play framework that explicitly aligns trajectory demands with vehicle--road capability limits. By normalizing analytically reconstructed motion and actuation demands against target capability limits, PACR establishes a unified feasibility boundary at $ρ=1$. Rather than suppressing motion indiscriminately, PACR selectively penalizes only local violations, preserving full driving agility within the capability while guiding the planner toward physically executable plans. To verify its closed-loop benefits across diverse execution environments, we further build Bench2Drive-PACR across multiple vehicle platforms and road-friction conditions. Experiments on Bench2Drive-PACR and NAVSIM show that PACR reduces physical violations and relieves controller saturation, translating improved planning feasibility into superior <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> and higher driving scores.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Liang2026261203194,
+      title={PACR: Physics-Aware Constraint Regularization for Bridging the Planning-to-Execution Gap in End-to-End Autonomous Driving},
+      author={Zhuding Liang and Tianyi Yan and Xingtai Gui and Jikai Wang and Jiahao Gong and Feiyang Tan and Cheng-zhong Xu and Jianbing Shen},
+      year={2026},
+      eprint={2612.03194v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.03194v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.02197v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                16. <a href="http://arxiv.org/abs/2612.02197v1" style="color:#0b5cab;text-decoration:none;">Spatiotemporally Robust Motion Planning for STL Tasks using Mixed-Integer Linear Programming</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Aron Karakai, Lars Lindemann</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LO</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">math.OC (Optimization and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.02197v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 16:47 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.02197v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.02197v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        这篇论文想解决的是：自动设备在执行有时限要求的任务时，常会遇到定位不准、通信延迟等偏差，而且这些偏差会同时在位置和时间上出现，现有办法很难保证它仍能可靠完成任务。作者把“时间和位置同时出偏差时还能承受多大误差”变成一种可以直接计算和挑选的方案，让设备提前规划出更抗干扰、留有余量的行动路线。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中有一些自动运行的机器必须卡着时间完成动作，但定位不准、信号延迟等问题会同时让它在“位置”和“时间”上出现偏差，很容易完不成任务或出危险。这项研究想办法把这种双重偏差下还能留出多少安全余量，直接放进选路线的计算里，而不是事后才检查。这样它就能提前规划出更稳妥的走法，尽量保证或争取更大的安全余量。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Funded by the European Union (ERC, SPAROTICS, 101301781). Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将时空鲁棒性（STR）的Pareto曲线编码为混合整数线性规划（MILP），从而支持控制综合而非仅用于监测。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在线性时不变动力学约束下，将STR多目标鲁棒性编码为MILP，并通过理论分析二进制变量数量带来的计算复杂度，并用仿真进行验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该编码能够在保证或最大化鲁棒裕度的同时完成运动规划，理论复杂度分析与仿真结果验证了方法的可行性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将时空鲁棒性的帕累托曲线编码为混合整数线性规划，从而把原本只能用于监测的鲁棒性度量扩展到时序逻辑任务的运动规划与控制综合。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于混合整数线性规划编码时空鲁棒性帕累托曲线，并嵌入线性时不变动力学，结合理论复杂度分析和仿真实验验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该方法能够在保证或最大化时空鲁棒裕度的情况下完成运动规划，其计算复杂度由引入的二进制变量数量决定，并通过仿真得到了验证。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        We study motion planning of cyber-physical systems that must satisfy time-critical specifications in the presence of uncertainties. In particular, we aim to increase robustness against disturbances arising simultaneously in space and time, for instance due to <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> errors and communication delays. Spatiotemporal robustness (STR) was recently introduced to quantify the margins by which a trajectory can be perturbed jointly in space and time without violating a signal temporal logic (STL) specification. However, existing algorithms for STR, a multiobjective notion of robustness, are limited to monitoring and are not suitable for control synthesis. Here, we bridge this gap by encoding STR Pareto curves as mixed-integer linear programs (MILP). In this formulation, linear time-invariant dynamics can be imposed instead of a fixed signal, enabling motion planning with guaranteed or maximized robustness margins. We study the computational complexity of our encoding in theory via the induced number of binary variables and empirically via a set of simulations.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Karakai2026261202197,
+      title={Spatiotemporally Robust Motion Planning for STL Tasks using Mixed-Integer Linear Programming},
+      author={Aron Karakai and Lars Lindemann},
+      year={2026},
+      eprint={2612.02197v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.02197v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.01924v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                17. <a href="http://arxiv.org/abs/2612.01924v1" style="color:#0b5cab;text-decoration:none;">TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Jinwoo Jang, Jaewon Lee, Mangyu Kong, Minsu Jeon, HyungGi Jo, Euntai Kim</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.01924v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 14:37 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.01924v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.01924v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中，让一群人形机器人一起搬着大件东西穿过狭窄通道、急转弯和杂乱房间非常困难，现有办法大多只适合空旷地方或单个机器人避障。这篇论文把被搬的东西和整队机器人看成一个整体，先给整队规划一条能避开障碍、还能一起转弯的路线，再拆成每个机器人各自能执行的指令，并通过先简单后复杂的训练让它们学会配合。好处是整队机器人在没见过的房间和狭窄通道里也能更稳、更顺地一起搬运。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        这篇论文想解决的是：让一群会走路、有手有脚的机器人一起搬着大件东西，穿过窄门、拐弯和堆满杂物的空间时，常常配合不好、容易撞到东西。它想出的办法是先把这个大件和所有机器人当成一个整体来想好怎么走，再把整体动作拆成每个机器人各自该怎么做。这样它们即使到了没见过的复杂狭窄地方，也能更稳地一起把东西搬过去。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 25 pages, 16 figures</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 TeamField 强化学习框架，将物体与所有人形机器人建模为单一刚体，并引入联合引导团队平移与旋转的协作运动场，实现复杂环境中整个人形机器人团队的协同搬运。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用两阶段训练，先在开阔空间学习跟随多样团队指令，再在杂乱环境中学习执行运动场指令，并将团队运动分解为个体机器人指令，同时构建 CarryBench 基准。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> TeamField 在未见布局和课程类型上优于现有方法，尤其在需要精确团队运动的狭窄空间中表现更佳。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出TeamField强化学习框架，将物体与整个人形机器人团队建模为单一刚体，并用联合引导团队平移和旋转的无碰撞运动场协调团队运动。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用两阶段训练：先在开阔空间学习跟随多样的团队指令，再在杂乱环境中执行TeamField指令，并将团队运动转换为每个机器人的独立动作命令。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在CarryBench基准上，TeamField在未见布局和路线类型上优于现有方法，尤其在需要精确团队运动的受限空间中表现突出。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        As a human needs collaboration to complete challenging tasks, a humanoid also needs collaboration to expand its individual capabilities. Despite its importance, such collaboration remains underexplored in challenging environments. Existing methods focus on cooperation in open spaces or <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark> by a single humanoid. We present TeamField, a reinforcement learning framework that orchestrates the motion of an entire humanoid team in challenging environments. TeamField models the object and all humanoids as a single rigid body and introduces a novel field that jointly guides the team&#x27;s translation and rotation toward the goal through collision-free space. TeamField converts this motion into distinct commands for individual humanoids. Through two-stage training, the policy first learns to follow diverse team commands in open space, then learns to execute TeamField&#x27;s commands in cluttered environments. To evaluate humanoid collaboration, we also introduce CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and cluttered environments. TeamField outperforms existing methods on unseen layouts and course types, particularly in confined spaces that require precise team motion. See https://jinxxo-j.github.io/TeamField/ for more information.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Jang2026261201924,
+      title={TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields},
+      author={Jinwoo Jang and Jaewon Lee and Mangyu Kong and Minsu Jeon and HyungGi Jo and Euntai Kim},
+      year={2026},
+      eprint={2612.01924v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.01924v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.01619v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                18. <a href="http://arxiv.org/abs/2612.01619v1" style="color:#0b5cab;text-decoration:none;">When Safety Certificates Become Attack Guides: Visual Attacks on Perception-Based Controllers</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Shuqi Wang, Zhuoting Cai, Yu Chen, Ruijia Liu, Yue Gao, Xiaolin Huang, Xiang Yin</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.01619v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 11:52 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.01619v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.01619v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        很多靠摄像头看路并直接控制行动的机器人或车辆，很难保证一直安全。这篇论文发现，系统内部原本用来判断安不安全的那套规则，反而能告诉攻击者该怎么捣乱；于是它只对输入图像做几乎看不出的微小改动，就能诱导系统做出危险动作。这样做的实际好处是能提前暴露安全漏洞，方便测试和修补。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中，自动驾驶汽车和机器人要靠摄像头看路并决定怎么走，但很难保证它们不会做出危险动作。这篇论文发现，原本用来检查它们安不安全的规则，反而能被坏人拿来当“攻击指南”；于是作者提出一种只对图片做几乎看不出的改动、就能诱使机器违反安全要求的办法。这个办法能帮开发者在真正出事前找出并修补漏洞，而且坏人掌握的信息越多，越容易得手。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 论文揭示了从CBF专家蒸馏得到的感知控制器中，CBF在认证安全的同时也会泄露攻击方向，并提出安全屏障攻击SBA。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 该方法在有限像素预算内扰动输入图像以诱导控制动作违反CBF条件，覆盖白盒与黑盒设置，并推导了相对逐状态解析 oracle 的攻击差距双侧界。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在自动驾驶赛车和机器人避障实验中，SBA能通过不可感知的图像扰动引发安全违规，且攻击者掌握的信息越多攻击越有效。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 揭示了从CBF专家蒸馏得到的感知控制器中，用于安全认证的CBF约束会泄露控制动作对安全裕度的影响，可被反向用作攻击指引，并提出SBA。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在有限像素扰动预算下利用CBF条件优化图像扰动，分别考虑白盒与黑盒设置，并从信息、预测和优化代价角度推导攻击间隙相对逐状态解析oracle的双侧界。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在自动驾驶赛车和机器人避障实验中，SBA通过不可感知的图像扰动诱发安全违规，且攻击者获得的信息越多攻击越有效。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Perception-based control enables autonomous systems to operate in complex environments by mapping visual observations directly to control actions. However, ensuring safety in such end-to-end policies remains challenging. In recent years, control barrier functions (CBFs) have become a widely used approach to safety-critical control. Using the system dynamics, CBFs turn the requirement of staying in a safe set into a constraint on control actions. We identify a vulnerability in perception-based controllers distilled from CBF experts: the same CBF used to certify safety can also guide adversarial attacks by revealing how control actions affect the safety margin. We propose the Safety Barrier Attack (SBA), which perturbs input images within a bounded pixel budget to induce control actions that violate the CBF condition. We consider the white-box and black-box attack settings based on the attacker&#x27;s access to the controller and measurements. We further derive a two-sided bound on the attack gap to a per-state analytic oracle in terms of information, prediction, and optimization costs. Experiments on autonomous racing and robotic <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark> show that SBA induces safety violations through imperceptible image perturbations, with attack effectiveness increasing as the attacker gains more information. Code will be released upon acceptance.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Wang2026261201619,
+      title={When Safety Certificates Become Attack Guides: Visual Attacks on Perception-Based Controllers},
+      author={Shuqi Wang and Zhuoting Cai and Yu Chen and Ruijia Liu and Yue Gao and Xiaolin Huang and Xiang Yin},
+      year={2026},
+      eprint={2612.01619v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.01619v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.01340v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                19. <a href="http://arxiv.org/abs/2612.01340v1" style="color:#0b5cab;text-decoration:none;">A Physics-Informed EKF with Cross-Covariance Awareness for Underwater Navigation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Arup Kumar Sahoo, Itzik Klein</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.AI (Artificial Intelligence)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.01340v1 &nbsp;|&nbsp; 首发日期: 2026-12-01 09:12 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.01340v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.01340v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        水下机器人在水里航行时，很难一直准确知道自己在哪里，靠自身携带的仪器一路推算，位置会越算越偏。这篇论文把物理规律和不同误差之间的关联一起纳入定位计算，让位置估计更准、更稳。实际用水下机器人真实航行数据测试后，定位准确度比原来的方法明显提高。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        水下机器人自己估算位置时，时间一长误差会越积越大，容易跑偏；现有校正办法还没把两类定位误差之间的相互影响算进去。这项研究把水下运动的规律放进校正过程，并且明确考虑这两类误差是有关联的，让位置计算更靠谱。用真实水下航行数据测试后，定位更准了，在没见过的数据上比原方法提升了三成多。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 6 pages, 4 figures</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种考虑过程噪声与量测噪声互协方差的物理信息扩展卡尔曼滤波框架，用于自主水下航行器导航。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在物理信息惯性航位推算提供的量测更新基础上，将互协方差显式纳入扩展卡尔曼滤波，并用真实水下航行器轨迹评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 互协方差感知 formulation 能持续提升导航精度，在未见测试数据上相较基线取得34%的改进。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种显式纳入过程噪声与量测噪声交叉协方差的物理信息扩展卡尔曼滤波框架。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在扩展卡尔曼滤波中结合物理信息惯性航位推算更新，并显式建模过程与量测噪声的相关性，用真实自主水下航行器轨迹评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 真实数据实验中导航精度持续提升，未见测试数据较基线方法提升34%。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Accurate underwater navigation is commonly performed using inertial sensors and a Doppler velocity log. Recently, a physics-informed inertial dead-reckoning approach offered an externally-derived inertial-based update to the navigation filter, creating a correlation between the measurement and process noise covariances. In this work, a physics-informed extended Kalman filter (EKF) with cross-covariance awareness framework is proposed for navigation of autonomous underwater vehicles (AUVs). Unlike conventional EKF that assumes independence between process and measurement errors, the proposed method explicitly incorporates the cross-covariance within the filter. This enables improved uncertainty modeling and more consistent <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> in underwater environments. The framework is evaluated using real-world AUV trajectories. Experimental results demonstrate that the proposed cross-covariance-aware formulation consistently improves navigation accuracy. For unseen test data, the proposed method achieves an improvement of 34% over the baseline. The proposed framework provides a theoretically grounded and physically consistent solution for robust underwater inertial navigation.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Sahoo2026261201340,
+      title={A Physics-Informed EKF with Cross-Covariance Awareness for Underwater Navigation},
+      author={Arup Kumar Sahoo and Itzik Klein},
+      year={2026},
+      eprint={2612.01340v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.01340v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.00945v3" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                20. <a href="http://arxiv.org/abs/2612.00945v3" style="color:#0b5cab;text-decoration:none;">Recovery-Aware Energy-Limiting Control Barrier Functions for Input-Constrained Quadrotors</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Wangyang Liu, Shuling Wang</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.00945v3 &nbsp;|&nbsp; 首发日期: 2026-12-01 04:35 UTC &nbsp;|&nbsp; 最近更新: 2026-12-03 11:03 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.00945v3" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.00945v3" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        无人机在狭窄通道里遇到侧风、扰动和延迟时，既要躲开侧墙又要保持高度，急打方向会让机身倾斜、升力余量变小甚至电机饱和。论文设计了一种“先保命再省力”的分层安全控制办法，在紧急避障时允许短暂多用力，之后平稳收回，从而既避免撞墙又保护电机。实际好处是边界暴露更短、抖动更少，侧向偏移和高度余量损失都降低。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        这篇论文想解决的是：小型四旋翼在狭窄通道里遇到侧风和反应延迟时，既要紧急横着躲开障碍，又容易因为机身倾斜而掉高度、把电机逼到极限。它设计了一种分两步的“安全把关”办法：平时限制飞行器消耗的能量，紧急躲避时临时放宽，过后再慢慢收回，从而既让紧急动作做得出来，又尽量保住离障碍和地面的安全余量。实验显示，这样能更少地贴近危险边界、减少来回抖动，并降低倾斜时的横向偏移和掉高。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 6 pages, 4 figures, 3 tables. The v3 version has undergone chart replacement and language expression adjustment</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 Budget-CBLF 两阶段 QP 安全滤波器，将恢复感知能量限制 CBF 叠加于横向 CBLF 和纵向 HOCBF，并给出闭式兼容性条件与安全保证。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过两级二次规划安全滤波，在横向 CBLF/纵向 HOCBF 之上加入可动态扩展和受控释放的能量预算约束，并用线性规划对偶推导点态兼容条件，在 PX4/AirSim SITL 中验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在 Niigata 风场 SITL 中，边界暴露比 HOCBF 缩短 29.8%，振荡比 FxT-CBF 减少 95%以上；对抗滚转下较 Base-CBLF 峰值侧偏降 10.38%、纵向余量损失降 49.5%，说明安全性和执行器保护更强。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出恢复感知的能量限制控制屏障函数（Budget-CBLF），在紧急恢复时动态扩展能量预算并以受控速率释放，以兼顾横向避障与垂直升力安全。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 构建上下层二次规划安全滤波器，将横向控制屏障-李雅普诺夫函数、垂直高阶控制屏障函数与恢复感知能量约束结合，并用线性规划对偶给出至多三次标量计算的相容性条件、权威损失界、凸权衡前沿及执行残差下的不变性与返回时间保证，在PX4/AirSim软件在环和Niigata风场中验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在风扰、对抗滚转和执行残差下，边界暴露时间较HOCBF缩短29.8%，振荡较FxT-CBF减少95%以上；相较Base-CBLF峰值横向偏移降低10.38%、垂直余量损失降低49.5%，显示更强安全性和执行器保护。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Quadrotors near thrust and body-rate limits in corridors must maintain lateral clearance and altitude safety under crosswinds, disturbances, and actuation delays. Urgent lateral braking tilts the airframe to redirect thrust for <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark>, reducing vertical lift margin and pushing motors toward saturation. To resolve this tradeoff without impeding urgent recovery, we propose Budget-CBLF, a two-stage quadratic program (QP) safety filter that adds a recovery-aware energy-limiting control barrier function (CBF) above a lateral control-barrier-Lyapunov function (CBLF) and a vertical high-order CBF (HOCBF). The energy constraint bounds attitude-and-rate energy while dynamically expanding its budget during urgent recoveries and releasing it at a controlled rate, preserving primary safety slacks. Exploiting the quadrotor&#x27;s structure, we derive exact closed-form pointwise compatibility conditions via linear programming duality in at most three scalar evaluations, along with an authority-loss bound, a convex tradeoff frontier, and practical invariance and return-time guarantees under execution residuals. In PX4/AirSim software-in-the-loop (SITL) tests under Niigata wind fields, Budget-CBLF achieves 29.8\% shorter boundary exposure than HOCBF and over 95\% less oscillation than FxT-CBF. Compared with Base-CBLF under adversarial roll, it reduces peak lateral offset by 10.38\%, vertical slack by 49.5\%. These results confirm that Budget-CBLF provides stronger safety and actuator protection under disturbances.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Liu2026261200945,
+      title={Recovery-Aware Energy-Limiting Control Barrier Functions for Input-Constrained Quadrotors},
+      author={Wangyang Liu and Shuling Wang},
+      year={2026},
+      eprint={2612.00945v3},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.00945v3}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <p style="color:#999;font-size:12px;margin-top:24px;border-top:1px solid #eee;padding-top:12px;">
+            本页面由 arxiv_digest 定时任务自动生成, 数据来源于 arXiv 官方 API
+        </p>
+    </body>
+    </html>
+    
