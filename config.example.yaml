@@ -101,17 +101,27 @@ llm:
   fallback_models:
     - "deepseek-chat"
 
-  # 对比模型(可选): 与上面的主模型同时调用, 邮件中两段大白话速读并列展示, 便于对比效果
+  # 对比模型(可选, 支持单个字典或列表多路并列): 与上面的主模型同时调用, 邮件中多段大白话速读并列展示, 便于对比效果
   # 不需要对比时把 enabled 设为 false 或整段删除即可
   compare:
-    enabled: false
-    label: "对比模型"
-    base_url: "https://openrouter.ai/api/v1"
-    model: "qwen/qwen3.8-27b:free"
-    api_key_env: "LLM_API_KEY"
-    api_key: ""
-    timeout: 30
-    fallback_models: []
+    - enabled: false
+      label: "Gemini"
+      base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+      model: "gemini-3.8-flash"
+      api_key_env: "GEMINI_API_KEY"
+      api_key: ""
+      timeout: 60
+      fallback_models:
+        - "gemini-flash-latest"
+        - "gemini-3.5-flash"
+    - enabled: false
+      label: "对比模型"
+      base_url: "https://openrouter.ai/api/v1"
+      model: "qwen/qwen3.8-27b:free"
+      api_key_env: "LLM_API_KEY"
+      api_key: ""
+      timeout: 30
+      fallback_models: []
 
 site:
   # 详情页(完整摘要/AI精读要点/翻译/BibTeX)的发布地址(可选功能, 默认留空不生成详情页)

@@ -85,20 +85,33 @@ llm:
     - "nvidia/nemotron-3-super-120b-a12b:free"
     - "google/gemma-4-31b-it:free"
 
-  # 对比模型: 同时调用已付费的 DeepSeek, 邮件中两段大白话速读并列展示, 便于对比效果
-  # 需要在 GitHub Secrets 中配置 DEEPSEEK_API_KEY; 不需要对比时将 enabled 设为 false 即可(节省额度)
+  # 对比模型列表: 同时调用 Gemini 与已付费的 DeepSeek, 邮件中与免费模型三段大白话速读并列展示, 便于对比效果
+  # 需要在 GitHub Secrets 中分别配置 GEMINI_API_KEY 与 DEEPSEEK_API_KEY; 不需要某路时将其 enabled 设为 false 即可
   compare:
-    enabled: true
-    label: "DeepSeek"
-    base_url: "https://api.deepseek.com/v1"
-    model: "deepseek-flash"
-    api_key_env: "DEEPSEEK_API_KEY"
-    api_key: ""
-    timeout: 60
-    # DeepSeek 若未来改名/下线当前模型, 会自动依次尝试这里列出的备用模型
-    fallback_models:
-      - "deepseek-chat"
-      - "deepseek-reasoner"
+    - enabled: true
+      label: "Gemini"
+      base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+      model: "gemini-3.8-flash"
+      api_key_env: "GEMINI_API_KEY"
+      api_key: ""
+      timeout: 60
+      # Gemini 若未来迭代/下线当前版本号, 自动依次回退到官方常青别名及稳定版本
+      fallback_models:
+        - "gemini-flash-latest"
+        - "gemini-3.5-flash"
+        - "gemini-pro-latest"
+
+    - enabled: true
+      label: "DeepSeek"
+      base_url: "https://api.deepseek.com/v1"
+      model: "deepseek-flash"
+      api_key_env: "DEEPSEEK_API_KEY"
+      api_key: ""
+      timeout: 60
+      # DeepSeek 若未来改名/下线当前模型, 会自动依次尝试这里列出的备用模型
+      fallback_models:
+        - "deepseek-chat"
+        - "deepseek-reasoner"
 
 site:
   # 详情页(完整摘要/AI精读要点/翻译/BibTeX)的发布地址, 通过 GitHub Pages 托管

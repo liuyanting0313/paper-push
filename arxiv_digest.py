@@ -795,6 +795,11 @@ def _call_llm_for_insight(paper, cfg: dict, source_label: str = "") -> dict:
         resp = requests.post(
             f"{base_url}/chat/completions", headers=headers, json=payload, timeout=timeout
         )
+        if getattr(resp, "status_code", None) == 429:
+            retry_after = resp.headers.get("Retry-After") if hasattr(resp, "headers") else None
+            wait_seconds = float(retry_after) if retry_after and str(retry_after).isdigit() else 12.0
+            logger.warning(f"{source_label}LLM 请求({model})触发限流(429), 等待 {wait_seconds:.1f}s 后重试")
+            time.sleep(wait_seconds)
         resp.raise_for_status()
         return resp.json()
 
@@ -861,7 +866,7 @@ def generate_llm_insight(paper, llm_cfg: dict) -> dict:
 def generate_llm_insights(paper, llm_cfg: dict) -> list:
     """
     生成本篇论文的全部 LLM 速读结果列表, 支持同时调用"主模型"和 llm.compare 中配置的"对比模型"
-    (例如免费模型 + 已付费的 DeepSeek), 用于邮件中并列展示对比效果
+    (llm.compare 既支持单个字典配置, 也支持多个对比模型组成的列表, 如免费模型 + Gemini + DeepSeek 三路并列)
     返回列表, 每项为 {"label": 展示名称, "insight": {...}}, 调用失败或未启用的模型不会出现在列表中
     """
     llm_cfg = llm_cfg or {}
@@ -872,11 +877,20 @@ def generate_llm_insights(paper, llm_cfg: dict) -> list:
         primary_label = llm_cfg.get("label") or f"{llm_cfg.get('model', '')} 速读"
         results.append({"label": primary_label, "insight": primary})
 
-    compare_cfg = llm_cfg.get("compare")
-    if compare_cfg and compare_cfg.get("enabled"):
-        compare = _call_llm_for_insight(paper, compare_cfg, source_label="[对比模型] ")
+    compare_raw = llm_cfg.get("compare")
+    if isinstance(compare_raw, dict):
+        compare_list = [compare_raw]
+    elif isinstance(compare_raw, list):
+        compare_list = [item for item in compare_raw if isinstance(item, dict)]
+    else:
+        compare_list = []
+
+    for compare_cfg in compare_list:
+        if not compare_cfg.get("enabled"):
+            continue
+        compare_label = compare_cfg.get("label") or f"{compare_cfg.get('model', '')} 速读"
+        compare = _call_llm_for_insight(paper, compare_cfg, source_label=f"[{compare_label}] ")
         if compare:
-            compare_label = compare_cfg.get("label") or f"{compare_cfg.get('model', '')} 速读"
             results.append({"label": compare_label, "insight": compare})
 
     return results
@@ -1009,20 +1023,24 @@ def _build_paper_context(p, keywords: list, llm_cfg: dict, keyword_weights: dict
 
 
 def build_email_html(papers: list, keywords: list, llm_cfg: dict = None,
-                      keyword_weights: dict = None, detail_urls: dict = None) -> str:
+                      keyword_weights: dict = None, detail_urls: dict = None,
+                      paper_contexts: list = None) -> str:
     """
     将论文列表渲染为学术日报风格的 HTML 邮件正文(精简版): 仅包含标题/作者/分类/相关度/
-    双模型大白话速读, 完整的摘要/AI精读要点/翻译/BibTeX 收进独立的详情页(见 build_detail_page_html),
+    多模型大白话速读, 完整的摘要/AI精读要点/翻译/BibTeX 收进独立的详情页(见 build_detail_page_html),
     邮件内放一个"查看完整详情"链接跳转过去, 避免依赖邮件客户端对 <details> 折叠标签的支持
     (iPhone Gmail 等移动端客户端普遍不支持折叠交互, 用独立详情页规避这个限制)
     detail_urls: 可选的 {short_id: 详情页URL} 映射; 未提供或某篇论文没有对应链接时不显示该链接
+    paper_contexts: 可选的预计算渲染上下文列表, 传入后可避免与详情页重复调用 LLM
     """
     today_str = datetime.now().strftime("%Y-%m-%d")
     detail_urls = detail_urls or {}
+    contexts = paper_contexts if paper_contexts is not None else [
+        _build_paper_context(p, keywords, llm_cfg, keyword_weights) for p in papers
+    ]
     items_html = []
 
-    for i, p in enumerate(papers, 1):
-        ctx = _build_paper_context(p, keywords, llm_cfg, keyword_weights)
+    for i, ctx in enumerate(contexts, 1):
         detail_url = detail_urls.get(ctx["short_id"])
         detail_link_html = (
             f'<p style="margin:10px 0 0 0;">'
@@ -1069,17 +1087,19 @@ def build_email_html(papers: list, keywords: list, llm_cfg: dict = None,
 
 
 def build_detail_page_html(papers: list, keywords: list, llm_cfg: dict = None,
-                            keyword_weights: dict = None) -> str:
+                            keyword_weights: dict = None, paper_contexts: list = None) -> str:
     """
     生成完整版详情页 HTML(独立静态页面, 通过浏览器打开, 不受邮件客户端限制):
-    包含英文摘要/双模型 AI 精读要点/中文翻译/BibTeX, 并保留 <details> 折叠交互
+    包含英文摘要/多模型 AI 精读要点/中文翻译/BibTeX, 并保留 <details> 折叠交互
     (浏览器环境下折叠能正常工作, 跟邮件场景的客户端兼容性问题无关)
     """
     today_str = datetime.now().strftime("%Y-%m-%d")
+    contexts = paper_contexts if paper_contexts is not None else [
+        _build_paper_context(p, keywords, llm_cfg, keyword_weights) for p in papers
+    ]
     items_html = []
 
-    for i, p in enumerate(papers, 1):
-        ctx = _build_paper_context(p, keywords, llm_cfg, keyword_weights)
+    for i, ctx in enumerate(contexts, 1):
         items_html.append(f"""
         <div id="{ctx['short_id']}" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
             <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
@@ -1159,7 +1179,7 @@ def build_plain_text_body(papers: list, keywords: list) -> str:
 
 
 def write_detail_page(papers: list, keywords: list, llm_cfg: dict, keyword_weights: dict,
-                       site_cfg: dict) -> dict:
+                       site_cfg: dict, paper_contexts: list = None) -> dict:
     """
     生成本期详情页 HTML 并写入到 site_cfg 指定的输出目录(默认 docs/digest), 文件名按日期命名
     (同一天多次运行会覆盖同一个文件)。返回 {short_id: 完整URL} 映射, 供邮件内生成跳转链接;
@@ -1179,7 +1199,9 @@ def write_detail_page(papers: list, keywords: list, llm_cfg: dict, keyword_weigh
 
     try:
         os.makedirs(output_dir, exist_ok=True)
-        detail_html = build_detail_page_html(papers, keywords, llm_cfg, keyword_weights)
+        detail_html = build_detail_page_html(
+            papers, keywords, llm_cfg, keyword_weights, paper_contexts=paper_contexts
+        )
         file_path = os.path.join(output_dir, file_name)
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(detail_html)
@@ -1205,7 +1227,8 @@ def _normalize_receivers(receiver_cfg) -> list:
 
 
 def send_email(email_cfg: dict, papers: list, keywords: list, llm_cfg: dict = None,
-                keyword_weights: dict = None, detail_urls: dict = None) -> None:
+                keyword_weights: dict = None, detail_urls: dict = None,
+                paper_contexts: list = None) -> None:
     """通过 SMTP 发送论文摘要邮件(HTML + 纯文本兜底), 支持多收件人, 发送失败自动重试"""
     today_str = datetime.now().strftime("%Y-%m-%d")
     subject_prefix = email_cfg.get("subject_prefix", "[arXiv每日论文摘要]")
@@ -1222,7 +1245,9 @@ def send_email(email_cfg: dict, papers: list, keywords: list, llm_cfg: dict = No
     msg["To"] = ", ".join(receivers)
 
     plain_body = build_plain_text_body(papers, keywords)
-    html_body = build_email_html(papers, keywords, llm_cfg, keyword_weights, detail_urls)
+    html_body = build_email_html(
+        papers, keywords, llm_cfg, keyword_weights, detail_urls, paper_contexts=paper_contexts
+    )
     msg.attach(MIMEText(plain_body, "plain", "utf-8"))
     msg.attach(MIMEText(html_body, "html", "utf-8"))
 
@@ -1378,8 +1403,17 @@ def run(config_path: str, dry_run: bool = False) -> int:
 
     if email_cfg.get("enabled", True):
         try:
-            detail_urls = write_detail_page(new_papers, keywords, llm_cfg, keyword_weights, site_cfg)
-            send_email(email_cfg, new_papers, keywords, llm_cfg, keyword_weights, detail_urls)
+            paper_contexts = [
+                _build_paper_context(p, keywords, llm_cfg, keyword_weights) for p in new_papers
+            ]
+            detail_urls = write_detail_page(
+                new_papers, keywords, llm_cfg, keyword_weights, site_cfg,
+                paper_contexts=paper_contexts,
+            )
+            send_email(
+                email_cfg, new_papers, keywords, llm_cfg, keyword_weights, detail_urls,
+                paper_contexts=paper_contexts,
+            )
         except Exception as e:
             logger.error(f"任务失败: 邮件发送出错 - {e}")
             return 1

@@ -151,8 +151,9 @@ class TestGenerateLlmInsights(unittest.TestCase):
     """针对'免费模型 + DeepSeek 对比模型同时调用, 邮件中两段速读并列展示'的回归测试"""
 
     def setUp(self):
+        # 单元测试内跳过对真实 OpenRouter /models 接口的外网请求, 由 TestResolveLlmModel 单独覆盖该逻辑
         arxiv_digest._openrouter_model_cache = {
-            "checked": False, "available_ids": set(), "free_text_models": []
+            "checked": True, "available_ids": set(), "free_text_models": []
         }
         self.paper = FakePaper(
             title="A Study on USV Navigation",
@@ -226,6 +227,52 @@ class TestGenerateLlmInsights(unittest.TestCase):
     def test_primary_disabled_returns_empty(self):
         results = generate_llm_insights(self.paper, {"enabled": False})
         self.assertEqual(results, [])
+
+    @patch("arxiv_digest.requests.post")
+    def test_compare_list_supports_three_models_parallel(self, mock_post):
+        mock_post.side_effect = [
+            self._mock_llm_response("免费模型的大白话"),
+            self._mock_llm_response("Gemini的大白话"),
+            self._mock_llm_response("DeepSeek的大白话"),
+        ]
+        llm_cfg = {
+            "enabled": True, "label": "免费模型", "base_url": "https://openrouter.ai/api/v1",
+            "model": "qwen/qwen3.8-27b:free", "api_key": "fake-openrouter-key",
+            "compare": [
+                {
+                    "enabled": True, "label": "Gemini",
+                    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+                    "model": "gemini-3.8-flash", "api_key": "fake-gemini-key",
+                },
+                {
+                    "enabled": True, "label": "DeepSeek",
+                    "base_url": "https://api.deepseek.com/v1",
+                    "model": "deepseek-chat", "api_key": "fake-deepseek-key",
+                },
+            ],
+        }
+        results = generate_llm_insights(self.paper, llm_cfg)
+        self.assertEqual([r["label"] for r in results], ["免费模型", "Gemini", "DeepSeek"])
+        self.assertEqual(results[1]["insight"]["plain_explain"], "Gemini的大白话")
+
+    @patch("arxiv_digest.requests.post")
+    def test_shared_paper_contexts_calls_llm_once_for_email_and_detail(self, mock_post):
+        mock_post.return_value = self._mock_llm_response("单次调用复用")
+        llm_cfg = {
+            "enabled": True, "label": "Gemini",
+            "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "model": "gemini-3.8-flash", "api_key": "fake-gemini-key",
+        }
+        contexts = [arxiv_digest._build_paper_context(self.paper, ["USV"], llm_cfg, {})]
+        detail_html = arxiv_digest.build_detail_page_html(
+            [self.paper], ["USV"], llm_cfg, {}, paper_contexts=contexts
+        )
+        email_html = build_email_html(
+            [self.paper], ["USV"], llm_cfg, {}, paper_contexts=contexts
+        )
+        self.assertEqual(mock_post.call_count, 1)
+        self.assertIn("单次调用复用", detail_html)
+        self.assertIn("单次调用复用", email_html)
 
 
 class TestSemanticScholarPaper(unittest.TestCase):
@@ -306,8 +353,9 @@ class TestModelFallbackChain(unittest.TestCase):
     """
 
     def setUp(self):
+        # 单元测试内跳过对真实 OpenRouter /models 接口的外网请求, 由 TestResolveLlmModel 单独覆盖该逻辑
         arxiv_digest._openrouter_model_cache = {
-            "checked": False, "available_ids": set(), "free_text_models": []
+            "checked": True, "available_ids": set(), "free_text_models": []
         }
         self.paper = FakePaper(
             title="A Study on USV Navigation",

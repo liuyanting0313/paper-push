@@ -1,9 +1,11 @@
 name: arXiv Weekly Digest
 
 on:
-  schedule:
-    # UTC 每周六 04:30 = 北京时间(UTC+8) 每周六 12:30
-    - cron: "30 4 * * 6"
+  # 已改由外部 cron-job.org 定时调用 GitHub API (workflow_dispatch) 准点触发(北京时间每周六 12:30),
+  # 注释掉 GitHub 自带 schedule, 避免因 Actions 排队延迟导致同一天重复运行两次
+  # schedule:
+  #   # UTC 每周六 04:30 = 北京时间(UTC+8) 每周六 12:30
+  #   - cron: "30 4 * * 6"
   workflow_dispatch: {}
 
 permissions:
@@ -32,6 +34,7 @@ jobs:
         env:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           PUSH_WEBHOOK_URL: ${{ secrets.PUSH_WEBHOOK_URL }}
