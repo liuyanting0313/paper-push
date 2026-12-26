@@ -1,0 +1,1640 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>无人船学术速递 - 2026-12-26 完整详情</title>
+    </head>
+    <body style="font-family:'Segoe UI', Arial, sans-serif;color:#222;max-width:860px;margin:0 auto;padding:16px;">
+        <h2 style="margin:0 0 4px 0;">无人船学术速递 - 2026-12-26 (完整详情)</h2>
+        <p style="color:#666;margin:0 0 20px 0;">本次共 <strong>20</strong> 篇新论文, 含完整摘要/AI精读要点/中文翻译/BibTeX</p>
+        
+        <div id="2612.38200v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                1. <a href="http://arxiv.org/abs/2612.38200v1" style="color:#0b5cab;text-decoration:none;">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Omer Hazan, Zohar Sorek, Matan Pagi, Shahar Rapp, Hagai Ravid</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.38200v1 &nbsp;|&nbsp; 首发日期: 2026-12-23 02:45 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.38200v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.38200v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 6</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        工厂里各种传感器采集数据的节奏不一样——有的报得快、有的报得慢、还有延迟, 所以任何时刻只有部分传感器有&#x27;当前读数&#x27;, 而预测模型却要求所有传感器在同一时刻都有规整的数据; 硬凑网格会扭曲下游看到的信息, 插值又得等之后才到的数据, 实时在线根本行不通。这篇论文的办法是: 每当有传感器报数时, 只根据截至此刻已经收到的读数, 实时补齐所有传感器&#x27;此刻应该是什么值&#x27;, 让各传感器之间互相通气、参考彼此最近的读数。好处是它提前在模拟系统上训练一次后, 不用重新训练就能直接用到真实系统上, 而且比那些参数规模大得多的现成模型预测得更准。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中工厂里各种传感器上传数据的时间完全不同步，有的快有的慢甚至经常漏报，而实时监控时又绝对不能“预知未来”去补齐空缺，导致常规预测工具根本没法用。这项研究开发了一个通用的数据补全工具，仅仅依据过去的零散记录，就能在每个时刻把所有传感器当下的真实情况精准推算出来。这个方法最大的好处是造好之后即插即用、完全不需要对新设备重新训练，还能让现有的预测系统准确率大幅提升。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        工厂里的传感器各干各的，有的走得快有的走得慢，还经常延迟，所以任何一个时刻都只有部分传感器有数据；可很多预测模型偏偏要求输入是整整齐齐、一个不缺的，想补齐只能靠猜或者借用以后才到的数据，这在实时场景里根本用不了。作者的办法是：在每个时刻只根据已经收到的读数，把每个传感器此刻的数值估计出来；模型先在一堆人工模拟的系统上练一次，之后直接用到真实设备上不用再练。好处是既不需要等未来数据，又能把空缺补上，估计得还比体量大得多的通用模型更准，甚至能帮这些大模型把预测做得更好。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 21 pages, 2 figures, 4 tables</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 将因果状态估计确立为显式中间任务, 提出一个预训练于合成(受控与自治)动力系统语料、无需再训练即可零样本迁移的因果估计器, 在事件时刻仅利用截至当前的历史读数估计所有通道的当前状态。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 因果估计器按值嵌入每条读数、汇总各通道近期读数, 并通过注意力机制在通道间交换信息; 预训练于合成动力学系统语料后直接应用于真实系统; 对比实验中把状态估计重铸为带协变量的预测问题。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在四个公开基准系统上, 该估计器的MSE与CRPS均低于规模大数个量级的时序基础模型(TSFMs); 用其因果估计填充四个TSFM的缺失历史, 在16个模型-系统组合中的14个上无需重训练即降低CRPS; 基于冻结估计器训练的小型读出器在四个系统中的三个上比所有零样本TSFM预测更准。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种面向不规则多元时间序列的零样本因果状态估计框架，无需使用未来信息即可在线补全当前所有通道的状态且免于二次训练。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用合成动力系统数据进行预训练，结合通道内历史聚合与通道间注意力交互机制，仅依赖历史到达的观测值实时推断各通道当前值。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验表明该模型在多项基准测试中的估计误差低于体量大得多的主流时间序列大模型，并能有效填补缺失数据以显著提升下游预测性能。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 把不规则多元时间序列的因果状态估计当成一个显式的中间任务，并提出可在真实系统上零样本使用的因果估计框架。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 因果估计器对每个读数按其数值做嵌入、汇总各通道近期读数，并通过注意力让通道间交换信息；在受控与自主动力系统的合成语料上预训练一次后直接迁移，并将状态估计改写为带协变量的预测任务与时间序列基础模型对比。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在四个公开基准系统上，其 MSE 与 CRPS 均优于参数量大几个数量级的时间序列基础模型；用其因果估计填补缺失历史后，四款基础模型在16个模型-系统组合中的14个上 CRPS 下降，且基于冻结估计器的小型读出网络在四个系统中的三个上优于所有零样本基础模型。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Industrial sensor networks rarely produce synchronized, regularly sampled data. Channels report at different rates, on events or with delays, so at any moment only some sensors hold a current reading. Most forecasting models, however, expect a fully observed input on a regular grid. Mapping the readings onto a grid requires choices that change what a downstream model sees, and interpolation reads values that arrive later, which rules it out online. We propose to treat causal <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> as an explicit intermediate task: at every event time, estimate the current value of every channel from the readings available up to that time only. Our framework is a causal estimator that embeds each reading by its value, summarizes each channel&#x27;s recent readings and lets the channels exchange information through attention. Pre-trained once on a synthetic corpus of controlled and autonomous dynamical systems, it is applied to real systems without further training. To compare it with Time-Series Foundation Models (TSFMs), we recast <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> as a forecasting problem with covariates; our estimator attains a lower mean squared error (MSE) and continuous ranked probability score (CRPS) than these models on all four public benchmark systems we evaluate, although they are orders of magnitude larger. Filling the missing history of four TSFMs with our causal estimates lowers their CRPS in 14 of 16 model-system pairs without retraining them, and a small read-out trained on the frozen estimator forecasts more accurately than every zero-shot TSFM on three of the four systems.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Hazan2026261238200,
+      title={Causal Zero-Shot State Estimation for Irregular Multivariate Time Series},
+      author={Omer Hazan and Zohar Sorek and Matan Pagi and Shahar Rapp and Hagai Ravid},
+      year={2026},
+      eprint={2612.38200v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.38200v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.33648v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                2. <a href="http://arxiv.org/abs/2612.33648v1" style="color:#0b5cab;text-decoration:none;">Deformable Fabric State Estimation for Composite Forming via Physics-Informed Data Assimilation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Joel Janek Dabrowski, Harry Bowman, Reena Kapoor, Thevindu Weerasuriya, Josh Pinskier</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.33648v1 &nbsp;|&nbsp; 首发日期: 2026-12-20 20:51 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.33648v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.33648v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 6</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        工人在用碳纤维布压制复杂零件时，布料很容易变形走样，而且摄像头往往只能看清少数几个点，很难摸清整块布整体的真实形状。研究人员把布料拉伸和摩擦的物理规律教给算法，让它只看极少量的几个追踪点，就能像连线补全画面一样准确还原出整块布完整的变形过程，大幅减少了监测盲区。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        做复合材料时，要把布铺到模具上并压成特定形状，但布会变形、会摩擦，整块布每个位置到底变成什么样很难准确知道，光靠计算或少量测量都不够。论文把已知的布受力和摩擦规律与少量位置测到的数据结合起来推算，让没测到的地方也能较准地还原出来，比只靠传统计算准确很多，方便工厂更好地监控和决策。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: NeurIPS 2026 Workshop on Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种将阻尼弹簧接触物理规律与连续时间物理信息神经网络相结合的数据同化状态估计框架。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于织物与刚性模具的摩擦接触物理模型，利用神经网络融合连续时间内的三维视觉稀疏标记点观测数据来推断全局形变。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在半球成形实验中，该方法将未观测位置的预测误差相比物理基线降低了81.6%，验证了在极端稀疏数据下重建织物全场状态的有效性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种融合物理约束与稀疏观测数据同化的物理信息神经网络方法，用于织物成型过程中的全场变形状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 将碳纤维织物建模为带阻尼弹簧网格并考虑与刚性模具的摩擦接触，在连续时间框架下用物理信息神经网络训练并同化三维视觉获取的稀疏标记观测，在留出标记位置评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 十折交叉验证中，未见位置预测误差相比物理基线降低81.6%，且精度随同化数据增加而提高，并能在严重稀疏观测下重建全场变形状态。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Accurate <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> of deformable materials remains challenging due to model uncertainty, contact interactions, and limited observational data. We apply a physics-informed neural network for <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> in fabric-forming processes. Carbon-fibre fabric is modelled as a mesh of damped springs with frictional contact against a rigid tool over continuous-time. The approach is experimentally validated on a hemispherical tool and a fabric with a 15-by-15 grid of tracked markers by 3D vision. Sparse marker observations are assimilated during training, and performance is evaluated on held-out marker locations. In a ten-fold cross validation, the approach reduces prediction errors at unseen locations by 81.6% compared to the physics baseline. Furthermore, we show how accuracy increases with increasing assimilation data and how severe sparsity is handled. Our results demonstrate that physics-informed learning with data assimilation can reconstruct full-field deformable-system states from limited observations, providing a pathway toward digital twins and decision-making for composite manufacturing processes.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Dabrowski2026261233648,
+      title={Deformable Fabric State Estimation for Composite Forming via Physics-Informed Data Assimilation},
+      author={Joel Janek Dabrowski and Harry Bowman and Reena Kapoor and Thevindu Weerasuriya and Josh Pinskier},
+      year={2026},
+      eprint={2612.33648v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.33648v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.40863v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                3. <a href="http://arxiv.org/abs/2612.40863v1" style="color:#0b5cab;text-decoration:none;">CISE: Time Series Anomaly Detection as Constrained Initial State Estimation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Demao Zhao</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.DB</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.40863v1 &nbsp;|&nbsp; 首发日期: 2026-12-24 12:05 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.40863v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.40863v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        平时监控机器运行数据时，正常情况下的数据曲线往往千差万别，传统的排错方法很容易误判，要么把正常波动当成故障，要么漏掉真正的毛病。这项研究发现同一个系统不管数据曲线怎么变，其底层的运作规律都是固定的，因此只要倒推看看能不能用一个正常的起始状态把整段数据合理解释出来即可。这种方法用普通电脑就能瞬间算出答案，完全不需要耗时耗力去提前训练庞大的复杂模型，抓出异常来又准又省事。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        很多系统每次运行时的正常表现都不一样，所以只看曲线像不像、预测准不准，容易把正常情况误判成故障，也可能漏掉真正的问题。这篇论文换了个思路：检查能不能用同一个符合正常范围的“起点状态”，按照系统一贯的运行规律，解释整段观察到的数据；如果解释不通，就认为是异常。好处是不用先大量训练模型，计算快，而且既能事后定位异常，也能边运行边检测，在不同系统上表现都比较稳。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 将时间序列异常检测重新定义为动力学规律与正常状态双重约束下的初始状态估计问题，并提出残差的正交子空间分解机制。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于历史观测对正常状态流形进行局部仿射近似，将约束估计问题转化为无需梯度迭代和预训练的CPU闭式岭回归求解。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在TSB-AD基准的大规模单变量与多变量数据集上，该方法在离线定位与在线检测场景中均展现出领先的检测精度与强大的跨实体泛化能力。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将时间序列异常检测建模为约束初始状态估计问题，并通过拟合残差的正交分解区分对共享动力学的偏离和对正常状态约束的违反。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用有限历史观测对正常状态流形进行局部仿射近似，将估计转化为闭式岭回归，在CPU上无需模型预训练或梯度迭代，并统一支持离线异常定位与在线检测。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在TSB-AD的350个单变量和180个多变量时间序列上取得了较高的检测准确率和跨实体泛化能力。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        A central problem in time series anomaly detection is how to define an anomaly. Existing methods typically define anomalies as deviations from normal behavioral patterns via trajectory distances, prediction errors, or reconstruction errors; however, normal trajectories often differ substantially across runs, whereas anomalous trajectories may still incur small reconstruction errors. We observe that trajectories of the same system under varying initial states and operating regimes differ in waveform yet obey shared dynamical laws. Based on this observation, we propose CISE (Constrained Initial <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">State Estimation</mark>), an unsupervised anomaly detection method that tests whether a single initial state satisfying normal state constraints can simultaneously explain an entire observation window under shared dynamics. Geometrically, we orthogonally decompose the trajectory fitting residual into exterior and interior subspace components measuring departures from shared dynamics and violations of normal state constraints. Local affine approximation of the normal state manifold from finite historical observations reduces estimation to closed-form ridge regression on a CPU without model pretraining or gradient iterations. Under a unified trajectory representation, CISE supports both offline anomaly localization and online detection, achieving strong accuracy and cross-entity generalization across 350 univariate and 180 multivariate time series in TSB-AD.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Zhao2026261240863,
+      title={CISE: Time Series Anomaly Detection as Constrained Initial State Estimation},
+      author={Demao Zhao},
+      year={2026},
+      eprint={2612.40863v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.40863v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.40231v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                4. <a href="http://arxiv.org/abs/2612.40231v1" style="color:#0b5cab;text-decoration:none;">Path Following for Formations: Guiding Vector Fields in Relative Coordinates</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Nicolas Ryzhov Rando, Jose Hinojosa Hidalgo, Jesus Bautista Villar, Hector Garcia de Marina</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.40231v1 &nbsp;|&nbsp; 首发日期: 2026-12-24 03:13 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.40231v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.40231v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key path following</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人编队的老办法只保证最后能排成想要的形状，不管中途怎么走，所以机器人在调整队形的路上可能互相撞车，甚至彼此根本探测不到的机器人也会撞上。这篇论文让设计者事先给机器人之间互相测到的位置&#x27;画好一条路&#x27;，机器人靠这些测量和一个共用的进度数字，沿着一条看不见的引导线走。这么走的好处是：队形误差很快归零，任意两个机器人不管认不认识，距离都能保证大于一个事先算好的安全值，而且这条&#x27;路&#x27;可以随时加速、暂停、倒车、等掉队的队友——老办法其实就是没人选路时的特例。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        多台机器人在组队排阵型时，传统方法只管最后能不能排好，不管中间怎么移动，导致大家在聚拢变阵时很容易互相撞车。这项研究给机器人之间的相对运动规划了一条专属的行进轨迹，让它们顺着设定的路线平稳走位。这样不仅能在行动前就算好安全距离彻底防止擦碰，还能让整个队伍随时减速、倒退或者停下等待掉队的队友。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        很多机器人一起排着队形移动时，通常只关心最后队形对不对，不管路上怎么走，结果它们可能半路撞上，甚至彼此没有直接“看见”的机器人也会撞。这篇论文的办法是先给它们设计好一条彼此位置关系的变化路线，再让每个机器人通过看同伴在哪来跟着走，这样路上任意两个机器人都不会靠得太近，而且可以按人设定的快慢、暂停甚至后退来走。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 19 pages</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 将路径跟随引入编队控制：设计者为感知到的相对位置指定路径，机器人借助仅由相对测量和一个共享标量（路径参数）算出的引导向量场来跟随，使队形过渡过程成为设计输入且防撞有先验保证，经典位移律是无人选路径的特例。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于相对测量与共享路径参数构造引导向量场，把编队控制化为路径跟随问题；证明误差指数收敛、任意机器人对（无论邻居与否）的距离保持先验下界且与路径参数演化无关；结果推广到任意维度，平面内对任意图构造容忍初始条件最大不确定性的路径，独轮车无需速度参考即可将航向与场对齐。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 100个差速驱动机器人的仿真与4个机载估计相对位置的机器人实验验证了所提引导向量场方法的有效性，且参考可按指令速度行进、保持、后退并等待停止或缓慢的队伍而误差保持有界。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 首次将路径跟随方法引入相对坐标下的编队控制，提出了能够主动设计瞬态过程并严格保障避碰的导引向量场控制框架。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 结合相对位置测量与单一共享路径参数构建导引向量场，使相对状态指数收敛到预选几何路径，实现队形演化与几何轨迹的解耦控制。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该方法在理论上保证了任意两机间的避碰安全间隙及误差指数收敛，并通过百台差速轮式机器人仿真与四机实物实验验证了其有效性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将路径跟随引入编队控制，用相对坐标下的引导向量场显式设计编队瞬态，并保证任意机器人对的安全间距。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 设计者指定感知相对位置的路径，机器人仅用相对测量和一个共享路径参数计算引导向量场来跟随该路径，并推广到任意维度及平面任意通信图。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 编队误差指数收敛且任意机器人对保持先验已知下界距离，路径参数可按指令速度、暂停或后退演化，100台差速驱动机器人仿真和4台机载相对定位实验验证了结果。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Formation control laws stabilize a desired shape, but do not design the transient towards it. Under the classical displacement-based law, the initial condition and the graph impose the transient, and robots may collide, even pairs that never sense each other. We bring <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">path following</mark> to formation control. The designer chooses a path for the sensed relative positions, and the robots follow it with a guiding vector field calculated from relative measurements and one shared scalar, the path parameter. The error converges exponentially and every pair of robots, neighbors or not, keeps a distance above a bound known before the maneuver, no matter how the path parameter evolves. Hence, this evolution is a design input: the reference travels at commanded speeds, holds, moves backwards, and waits for a stopped or slow team, whose error stays bounded. The classical law is the particular case whose path nobody chose. These results extend to any dimension. In the plane, for any graph, we construct paths that tolerate the largest uncertainty in the initial condition. Unicycles align their headings with the field without a speed reference. Simulations of $100$ differential-drive robots, and an experiment with four that estimate relative positions on board, illustrate the results.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Rando2026261240231,
+      title={Path Following for Formations: Guiding Vector Fields in Relative Coordinates},
+      author={Nicolas Ryzhov Rando and Jose Hinojosa Hidalgo and Jesus Bautista Villar and Hector Garcia de Marina},
+      year={2026},
+      eprint={2612.40231v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.40231v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.40096v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                5. <a href="http://arxiv.org/abs/2612.40096v1" style="color:#0b5cab;text-decoration:none;">Monotonicity in Sensor Scheduling for Remote State Estimation over Hidden Markov Channels</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Koei Mitsuhashi, Hampei Sasahara</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">math.OC (Optimization and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.40096v1 &nbsp;|&nbsp; 首发日期: 2026-12-24 00:06 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.40096v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.40096v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        远程监控中,传感器要通过一条时好时坏、好坏还会随机切换的无线网络把数据发给监控中心,而网络到底好不好看不见,只能靠上次发送成没成功的回执来猜;发得太勤浪费钱,发得太少监控不准,得找个平衡。这篇论文证明了等得越久越该发这类简单规律在这种看不清网络状态的情况下依然成立,并据此设计了一个快速找策略的算法。好处是找出的策略效果接近最优,网络模式再多训练时间也几乎不变,而且不像乱试的策略那样对参数设置挑三拣四。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        设备往远程系统传数据时如果网络时好时坏，而且设备根本摸不清当前信号到底有多差，就很容易在‘浪费电拼命重发’和‘干等导致数据过时’之间犯难。这篇论文摸透了这种隐蔽网络下的规律，设计出一套聪明的发送策略，能精准抓住最划算的时机来发送数据。这样既能大幅省电和算力，又能保证远程系统随时掌握最新状态，即使网络状况变得非常复杂也能稳妥应对。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在远程监测里，传感器要通过时好时坏的无线网络把数据传回去，而网络此刻是好是坏我们并不能直接看到，只能靠对方有没有收到来猜；传得太勤费电费流量，不传又会让预测越来越不准，所以“到底什么时候该传”一直缺少既简单又可靠的判断规则。作者想了个巧妙办法，把看不见的网络状态换个角度“折起来”整理，从而证明了一个很符合直觉的规律：等得越久、越觉得网络空闲，就越该赶紧传。抓住这条规律后，他们只需在很小的范围内调整策略，训练时间基本不会随网络复杂程度增加而变长，而且对参数设置不那么敏感，实际用起来既省事又稳定。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 12 pages</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出状态空间折叠技术,在信道模式部分可观测(隐藏马尔可夫信道)下恢复转移核的保序性,证明了值函数关于等待时间和信念的MLR单调性,以及最优停止区域是随等待时间扩张的MLR上集。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过状态空间折叠恢复转移核的保序性质以重建标准单调性论证,证明值函数与最优停止区域的单调结构,进而将策略设计限制在低维结构化策略族,并用同时扰动随机逼近(SPSA)优化该族策略。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值实验表明该方法性能接近最优,训练时间随信道模式数量增加近乎恒定,且对超参数的鲁棒性优于无结构策略。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了状态空间折叠技术，首次在部分可观测的隐马尔可夫信道下证明了传感器调度值函数与停止区域的单调结构性质。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过状态空间折叠恢复转移核的保序性并基于单调似然比建立单调性，随后利用同时扰动随机逼近算法优化低维结构化策略参数。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值实验表明该算法兼具接近最优的估计性能与高度的超参数鲁棒性，且训练时间几乎不随信道模式数量增加而增长。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出状态空间折叠技术，恢复部分可观测下转移核的保序性，从而证明值函数对保持时间与信念的MLR单调性，并将最优停止区域刻画为随保持时间扩张的MLR上集。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 用状态空间折叠将状态空间重构以恢复转移核的保序属性，基于结构证明在最优停止框架下刻画策略结构，再在低维结构化策略族上用同时扰动随机逼近进行优化设计。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值实验表明所设计的结构化策略性能接近最优，训练时间随信道模态数增加几乎不变，且相比非结构化策略对超参数更鲁棒。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This study considers sensor scheduling for remote <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> over an unreliable channel with a hidden Markovian mode. A scheduler selects actions based on the time elapsed since the last successful transmission (holding time), observed through acknowledgment feedback from a remote estimator, to balance estimation performance and action cost. While structural monotonicity has been established in various settings with observable channel modes, standard monotonicity arguments fail under partial observability because the holding-time transition kernel violates total positivity of order two. In this paper, we restore the order-preserving property of the transition kernel by introducing a novel technique called state-space folding. This enables us to prove that the value function is increasing in the holding time and in the belief with respect to the monotone likelihood ratio (MLR) order. Furthermore, in an optimal stopping formulation, we prove that the stopping region is an MLR upper set that expands with the holding time. Leveraging this structure, we develop a computationally efficient policy design algorithm that optimizes a low-dimensional family of structured policies via simultaneous perturbation stochastic approximation. Numerical examples demonstrate near-optimal performance with nearly constant training time as the number of channel modes increases and greater robustness to hyperparameters than unstructured policies.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Mitsuhashi2026261240096,
+      title={Monotonicity in Sensor Scheduling for Remote State Estimation over Hidden Markov Channels},
+      author={Koei Mitsuhashi and Hampei Sasahara},
+      year={2026},
+      eprint={2612.40096v1},
+      archivePrefix={arXiv},
+      primaryClass={eess.SY},
+      url={http://arxiv.org/abs/2612.40096v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.38786v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                6. <a href="http://arxiv.org/abs/2612.38786v1" style="color:#0b5cab;text-decoration:none;">Structure-Preserving Graph Neural Operators for Dynamic State Estimation and Rare-Event Stability Assessment Under Heavy-Tailed Disturbances</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Huy Hoang Le, Guang Lin, Kim-Anh Nguyen</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.38786v1 &nbsp;|&nbsp; 首发日期: 2026-12-23 10:31 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.38786v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.38786v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 5</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中电网有时会遭遇极罕见且剧烈的突发冲击，但由于许多发电机并没有安装监测仪器，调度人员很难弄清盲区设备的状态，也无法及时预判电网会不会彻底停电崩溃。这项研究设计了一套结合物理规律的智能预测方法，不需要未监测设备的真实运行记录就能精准还原其运行动态，并能用更少的计算时间提前准确算出电网失稳断电的风险概率。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        当电网遭遇突发的大冲击时，很多关键设备位置没有直接测量数据，运行人员很难看清系统接下来会不会出问题。作者想出一套利用设备之间连接关系来补全没测到的变化，并提前判断系统是否会越过安全边界的办法；实际用起来，它能在数据少的情况下给出更完整的运行画面和更早的风险提示，帮助提前处置。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 10 pages, 9 figures, 6 tables, 42 references. Code: https://github.com/HuyHoangLe0201/Levy-PIGNO</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种无需内部隐藏状态标签、能严格遵循物理运动学约束的保结构概率图神经算子，实现了强冲击扰动下的电网动态重构与罕见失稳事件风险量化。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于简化惯性中心坐标参数化连续轨迹，结合双尺度特征交叉比推断突变扰动，并采用基于方向能量引导的有界重要性采样算法评估失稳边界跨越风险。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 跨电网实验证明该方法具有可迁移的重构能力，在相同算力下显著提高了失稳越界概率和首达时间的估计精度，并揭示了不确定性传播对风险评估的关键影响。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种结构保持的概率图神经算子，在无需隐藏状态训练标签的条件下重建未量测发电机轨迹并量化稳定性边界穿越风险。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在约化惯量中心坐标中参数化轨迹，结合双尺度特征交比正则、代数重校准、方向能量探针引导的有界权重重要性采样以及交叉拟合控制变量。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 跨网格实验表明重建具有可迁移性，方向采样在匹配预算下改善穿越概率与首达时间估计，但预测覆盖对网络失配敏感且有限窗口跳变指标恢复仍受限，后验不确定性传播会显著改变穿越估计，状态空间覆盖校准并不能保证下游风险校准，且故障筛选的判别力与提前量依赖运行工况。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Heavy-tailed disturbances and sparse synchrophasor measurements complicate dynamic <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> and short-horizon stability assessment. This paper proposes a structure-preserving probabilistic graph neural operator that reconstructs unmetered generator trajectories and quantifies stability-boundary crossing risk without hidden-state training labels. Parameterizing trajectories in reduced center-of-inertia coordinates enforces discrete kinematic consistency and yields a tractable trajectory density. A two-scale characteristic cross-ratio regularizes jump-index inference under Gaussian noise, while algebraic recalibration accommodates dispatch mismatch. Directional energy probes guide a bounded-weight importance sampler with a cross-fitted control variate whose nominal expectation admits exact evaluation in linear time. Cross-grid experiments show transferable reconstruction, although predictive coverage remains sensitive to network mismatch and finite-window jump-index recovery remains limited. Directional sampling improves crossing-probability estimation under matched computational budgets and improves first-passage-time estimation at matched rollout counts. Propagating posterior uncertainty substantially alters crossing estimates even when reconstructed and oracle states yield similar conditional risks, and state-space coverage calibration does not establish downstream risk calibration. Independent dynamic simulations reveal that the discrimination and operational lead time of contingency screening depend on the operating regime.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Le2026261238786,
+      title={Structure-Preserving Graph Neural Operators for Dynamic State Estimation and Rare-Event Stability Assessment Under Heavy-Tailed Disturbances},
+      author={Huy Hoang Le and Guang Lin and Kim-Anh Nguyen},
+      year={2026},
+      eprint={2612.38786v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.38786v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.40398v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                7. <a href="http://arxiv.org/abs/2612.40398v1" style="color:#0b5cab;text-decoration:none;">History-Guided Cross-Sensor Attention for Fault-Tolerant Robot State Estimation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Tianqi Jiang, Ji Shi</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.40398v1 &nbsp;|&nbsp; 首发日期: 2026-12-24 06:13 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.40398v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.40398v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人在干活时，如果身上的某个摄像头突然卡死定格，系统可能察觉不到，误以为手臂没动而引发撞击或失控。研究人员让机器人学会回看各个传感器过去一段时间的数据并相互比对，一旦发现哪个传感器在‘撒谎’，就自动降低它的参考权重。这样一来，即使某个传感器突然坏掉，机器人依然能准确掌握自己的实际位置，保证平稳运行。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人身上的摄像头有时会卡住，画面还停留在老位置，让机器人误以为手臂没动，结果动作出错。这篇论文让机器人学会回头翻看自己过去一段时间的身体记录，对比不同传感器给出的关节角度是否一致，再决定当下更相信谁，从而在某个传感器坏掉时仍能较准地估计手臂位置；在模拟和真实机器人测试中，出错时的位置偏差大幅降低。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 21 pages, 6 figures</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种利用历史观测引导的跨传感器注意力机制，能动态根据传感器间的一致性自适应调节各传感器权重以实现容错状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过对比当前与历史时步中各传感器推断出的关节角度差异，引导两套注意力机制提取历史观测特征，并在最终解码前进行残差校正。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在单传感器发生故障以及无故障情况下，该方法相比基线大幅降低了机械臂末端位置误差，但在多个传感器同时卡死时误差有所上升。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种利用观测历史进行跨传感器比较并调节传感器权重的容错机器人状态估计器。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过比较当前及历史时刻不同传感器推断的关节角度，引导两次对存储观测的注意力读取，并在解码前施加残差校正。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在单传感器故障下，模拟和Berkeley数据集的末端执行器坐标平均绝对误差分别比α-MDF降低75.8%和70.7%，无故障时关节角与位置误差也下降；但三组双流同时冻结时Berkeley位置误差高于α-MDF。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        A frozen camera can keep showing a plausible robot pose long after the arm has moved. We propose a robot state estimator that uses observation history to adjust how much weight each sensor reading receives. The estimator compares joint angles inferred from one sensor with those inferred from other sensors at the current and earlier time steps. These comparisons guide two attention reads over stored observations, followed by a residual correction before decoding. We injected faults during offline replay of simulated UR5 trajectories and recordings from a physical UR5 robot in the Berkeley AUTOLAB dataset. Across 24 single-sensor tests per dataset, our method reduced mean absolute error per end-effector coordinate by 75.8% in simulation and 70.7% on Berkeley relative to $α$-MDF. Joint-angle and position errors also decreased during fault-free operation. With the same observation history, adding cross-sensor comparisons to within-sensor features reduced position error by 38.4% in simulation under single-sensor faults. On Berkeley, however, our method had higher position error than $α$-MDF for all three pairs of simultaneously frozen streams.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Jiang2026261240398,
+      title={History-Guided Cross-Sensor Attention for Fault-Tolerant Robot State Estimation},
+      author={Tianqi Jiang and Ji Shi},
+      year={2026},
+      eprint={2612.40398v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.40398v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.38264v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                8. <a href="http://arxiv.org/abs/2612.38264v1" style="color:#0b5cab;text-decoration:none;">Phosphorescent Bellows Actuator for Visibility and State Estimation in Low-Light Environments</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Naoto Kikuta, Shota Miyake, Takumi Hatano, Kazuki Abe, Masahiro Watanabe, Kenjiro Tadakuma</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.38264v1 &nbsp;|&nbsp; 首发日期: 2026-12-23 03:51 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.38264v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.38264v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在漆黑的环境里，软体机器人很难被看见，想远程知道它的状态，通常得给它装上电池、灯泡或无线通信设备，又笨重又费电。这篇论文的办法是把夜光粉掺进软橡胶里，做成一个像手风琴褶皱一样能伸缩的软体机器人——用紫外线灯照大约两秒，它自己就能持续发光，完全不用自带电源。好处是：摄像头在120米外就能认出它，还能通过它发光的形状变化算出机器人内部的压力，实现不接触、不装电池的远程监测。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        软体机器人在漆黑的环境里很容易看不清，而且身上要装电池和传感器来监测状态会变得非常笨重。这项研究直接把夜光粉混进了做机器人的橡胶皮里，只要用光照一下就能在黑暗中自己发光。这样一来，不用给机器人装电池和复杂的测量设备，人在上百米外用普通相机就能看清它，还能顺便算出它的变形程度和充气压力。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        有些机器要在昏暗环境里工作，但人眼和摄像头看不清它，也很难判断它充气后到了什么状态。作者把能吸光后发亮的粉末混进柔软材料里，做成会发光的软机器部件，光照一下就能在黑暗中亮起来。摄像头拍到亮光就能推算出它当前状态，还能在很远距离识别，不用自带电源或通信设备。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: 18 pages, 7 figures</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种紫外激发的被动发光软体驱动器及磷光弹性体材料，使机器人在低光环境下无需机载电源或通信系统即可被远程、非接触地识别并进行状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 将磷光粉以不同浓度掺入硅橡胶，系统表征其力学与光学性能（权衡发光性能与力学性能、优化辐照条件），据此以10 wt%配比制作手风琴式气动软体驱动器原型。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 暗室实验通过被动发光图像分析成功提取驱动器长度，实现高精度内部压力估计（RMSE 8.88×10⁻² kPa），且该驱动器可在120 m距离被相机激发并识别。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种将磷光发光材料与软体气动执行器结合的被动发光设计，实现了无板载电源与通信系统下的远程状态非接触式估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过在硅橡胶中掺杂磷光粉制备波纹管执行器，利用紫外光快速激发余辉，并结合外部相机图像分析提取形变特征以推算内部气压。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验表明10%粉末配比有效平衡了柔韧度与发光性能，不仅实现了高精度的气压估计（RMSE为8.88×10⁻² kPa），还在120米远距离外成功完成了光学激发与识别。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种被动发光的磷光弹性体软执行器，通过材料配方与波纹气动结构兼顾暗环境可见性和基于被动发光的状态估计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 系统评估磷光粉浓度对材料力学与光学性能的影响，选取平衡配比制作波纹气动执行器，并在暗室中通过图像分析提取执行器长度以估计内部压力，同时验证远距离激发与识别。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 10%粉末配比可平衡柔性与发光性能，内部压力估计的均方根误差为8.88×10^-2 kPa，且执行器可在120 m外被相机激发和识别，实现不依赖车载电源或通信系统的非接触状态识别。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper proposes a passive-luminous soft actuator and a phosphorescent elastomeric material that exhibits luminescence under UV irradiation to enhance the visibility of soft robots in low-light environments. The mechanical and optical properties of this material are evaluated by varying the concentration of phosphorescent powder mixed with silicone rubber. The results reveal a tradeoff, where increasing the powder content improves the initial luminance and afterglow persistence but degrades mechanical properties, such as elongation at break and toughness. Optical characterization indicates that as the concentration increases, the rate of improvement in luminous performance significantly diminishes compared with that in the initial growth phase. Furthermore, we confirm that the phosphorescence phenomenon itself does not significantly affect the mechanical response of the material. Regarding irradiation conditions, sufficient excitation is achieved within approximately 2.0 s, whereas excessive irradiation leads to the re-release of trapped electrons (photo-stimulated detrapping), potentially reducing luminous efficiency. Based on these findings, a bellows-type pneumatic actuator is prototyped with a 10% powder weight ratio to balance flexibility and luminous performance. In dark-room experiments, the actuator length is successfully extracted via image analysis using passive luminescence, enabling internal pressure estimation with high accuracy (RMSE: $8.88 \times 10^{-2}$ kPa). Additionally, we demonstrate that the proposed actuator can be excited and identified by a camera from a distance of 120 m. The proposed method serves as a robust design framework for the remote, non-contact state identification of robots without relying on on-board power or communication systems.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Kikuta2026261238264,
+      title={Phosphorescent Bellows Actuator for Visibility and State Estimation in Low-Light Environments},
+      author={Naoto Kikuta and Shota Miyake and Takumi Hatano and Kazuki Abe and Masahiro Watanabe and Kenjiro Tadakuma},
+      year={2026},
+      eprint={2612.38264v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.38264v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.35292v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                9. <a href="http://arxiv.org/abs/2612.35292v1" style="color:#0b5cab;text-decoration:none;">FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Carlos Jiménez-Farfán, Irene Garcia-Camacho, Jay Kamat, Júlia Borràs</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.35292v1 &nbsp;|&nbsp; 首发日期: 2026-12-21 17:29 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.35292v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.35292v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人想帮人叠衣服时,得先实时知道整块布的立体形状——包括被压住、藏在底下的部分——而现实中往往只靠一个摄像头拍到的不完整画面,速度还得跟得上机器人的动作。以前那种能处理&#x27;看不全&#x27;的老办法要反复迭代很多步,慢得根本来不及控制机器人。FlowCloth 只用4步就能快速算出整块布的完整形状,比同类老办法快25倍、结果也更准,在普通显卡上每秒能处理12.7帧,让机器人真正能边看边叠衣服。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人平时帮忙叠衣服或抓布料时很费劲，因为衣服一折叠，压在底下的部分摄像头就看不见了，而且以前的算法算得太慢，机器人根本来不及实时反应。这篇论文教机器人学会了极速“脑补”，只要从上方看一眼，就能在瞬间又快又准地推测出整块布料（包括被压住看不见的部分）的完整形状。这让机器人的动作变得非常敏捷，能够一边看着布料一边顺畅地把它叠好。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人想把皱巴巴、堆在一起的衣服叠好，就得先知道衣服被自己挡住的部分是什么形状；可它只有一只摄像头、而且必须马上判断出来，现有方法要想得够准就太慢，跟不上机器人手的速度。作者想出了一套新办法，能从这一眼看到的画面里直接补全整件衣服的完整形状，几步就算完，不但比原来的办法更准，还快了二十多倍，实际叠衣服时基本能实时跟上。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出基于条件流匹配的 FlowCloth,仅用4步采样即可从单视角局部点云实时估计完整布料网格(含自遮挡层),在保留扩散类方法对歧义的表征能力的同时,将推理速度提升到可实时控制的程度。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 以条件流匹配为生成框架、4步迭代从部分点云生成完整布料网格;针对纯折叠数据训练导致平整布料误报折叠的问题,引入观测缓解与尺寸感知模板;另提出仅1步的轮廓变体以追求更高帧率。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在TRTM测试集上以相同架构与数据比扩散方法更准且快25倍;补充1.1万条模拟桌面折叠数据使FlowCloth与TRTM GNN的折叠角误差均降低10倍以上;40次真实折叠实验中Chamfer距离5.8mm(优于TRTM的12.1mm与扩散的约10mm),消费级GPU上达12.7 FPS;1步轮廓变体达23 FPS,配合折叠规划器在10次机器人试验中全部抓住布角、8次达成目标。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种基于条件流匹配的高效布料三维状态估计方法FlowCloth，首次在单视角下兼顾了处理严重自遮挡的高精度与满足闭环控制的高帧率。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过4步条件流匹配网络从残缺单视角点云中重建完整布料网格，并引入大规模折叠仿真数据、观测浮雕特征及尺寸自适应模板解决折叠误判。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在真实布料折叠测试中达到5.8毫米的重建误差和12.7 FPS的实时速度（比扩散模型快25倍），并成功指导机器人完成了闭环抓取与折叠任务。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出FlowCloth，一种基于条件流匹配的4步布料状态估计器，可从单视角部分点云直接预测完整布料网格，在保持多模态歧义表达能力的同时实现实时推理。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 以条件流匹配替代扩散模型的迭代采样，在TRTM揉皱布料数据集和自构建的1.1万条仿真桌面折叠数据上训练，并引入观测松弛与尺寸感知模板来消除平坦布料上的虚假折叠估计。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在相同架构与数据下精度优于扩散基线且快25倍，仿真折叠数据使折角误差降低逾10倍；真实折叠实验中Chamfer距离为5.8 mm（TRTM 12.1 mm、扩散约10 mm），消费级GPU上达12.7 FPS，1步轮廓变体达23 FPS并配合折叠规划器在10次机器人试验中全部抓取成功、8次达成目标。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Closed-loop cloth manipulation needs the full 3D state of the cloth, including its self-occluded layers, from a single depth view at camera rate. Diffusion-based estimators can represent this ambiguity, but their iterative sampling is too slow for control. We present FlowCloth, a 4-step conditional flow-matching estimator that predicts the full cloth mesh from a partial point cloud. On the test set of the TRTM dataset, with the same architecture and data, it is more accurate than its diffusion counterpart and 25x faster. This dataset targets crumpled cloth. We complement it with 11k simulated table-top folds, which lower the folded-corner error of FlowCloth and of the TRTM GNN by more than 10x. In real-cloth experiments, training on fold data alone causes false fold estimations on flat cloth, which we resolve with an observation relief and a size-aware template. On 40 real folding rollouts, FlowCloth fits the observed cloth with a Chamfer distance of 5.8 mm, against 12.1 mm for TRTM with the same folds and about 10 mm for diffusion, at 12.7 FPS on a consumer GPU. A 1-step contour-only variant of FlowCloth runs at 23 FPS and, with a fold planner, grasped a corner in all 10 robot trials and reached the goal in 8. Project page: https://flow-cloth.github.io/
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{JimnezFarfn2026261235292,
+      title={FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching},
+      author={Carlos Jiménez-Farfán and Irene Garcia-Camacho and Jay Kamat and Júlia Borràs},
+      year={2026},
+      eprint={2612.35292v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.35292v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.32856v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                10. <a href="http://arxiv.org/abs/2612.32856v1" style="color:#0b5cab;text-decoration:none;">A Unified Dissipative Observer Framework for Dynamic State Estimation of Soft Continuum Robots</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Tongjia Zheng, Jessica Burgner-Kahrs</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.32856v1 &nbsp;|&nbsp; 首发日期: 2026-12-20 05:07 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.32856v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.32856v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 4</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        软体机器人能弯出千奇百怪的形状，可传感器只能零零散散地测到少数几个点的信息，老办法还挑传感器的种类和安装位置，换一种传感器就得重新设计，用起来很麻烦。这篇论文搞出了一个通用的估算框架：不管你有什么样的传感器（测位置、测速度、测弯曲、测受力等），装在机器人哪个部位，都能直接套用，不用重新设计。实际好处是调参数更省事、传感器放在哪效果最好有规律可循，而且实测比机器人实际运动还快2.5到4.5倍，即使模型不太准也能明显提高估算精度。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        像象鼻子一样能随意弯曲的软体机器人，由于身上能装的感应零件很少又五花八门，很难实时看清它整个身体到底扭成了什么姿态。这项研究设计了一套通用的计算方法，不管在机器人哪个位置装了什么测速、测力或测角度的零件，都能直接接纳并融合成整体画面。这样一来，工程师换零件时不用再大费周章重新写算法，而且推算速度比机器人的实际动作还要快上好几倍。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        柔软可弯曲的机器人全身形状非常复杂，但能装上的传感器又少又分散，现有方法往往只认固定的几种测量，换个传感器位置就得重新设计。作者做了一个通用的“状态估计器”框架，不管测的是位置、速度、受力还是弯曲程度，也不管传感器装在根部、中间还是末端，都能直接接进去用，还能帮人系统地挑传感器位置和调参数。实验表明，这样既能在模型不准时提高精度，又能跑得比实时快2到4倍多。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出直接从完整Cosserat杆动力学导出的统一耗散观测器框架，以单一能量耗散构造兼容任意组合的位姿、速度、应变、应变率、力、力矩测量（边界、内部点或分布区间），无需观测器重新设计。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于完整Cosserat杆动力学设计耗散观测器，力修正支持D与PD模式，借助弹簧-质量类比进行增益缩放以简化PD整定，并通过数值扫描研究增益整定与测量位置规律。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值扫描表明收敛时间随D增益先减后增、存在明确最优，最优缩放D增益与P增益近似线性，可将二维PD整定降为一维P增益选择；测量位置有明确偏好（速度测量宜放尖端，力与应变率测量宜放基部）；29种组合实验显示比例修正提升模型不确定下的精度，位姿测量贡献主要精度收益、应变传感补充，且全部组合平均比实时快2.56–4.53倍。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一个基于Cosserat杆动力学的统一耗散状态观测器框架，能无缝融合软体机器人任意位置与类型的稀疏异构测量而无需重新设计算法。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用能量耗散原理构建力和力矩修正机制，结合弹簧-质量类比简化PD增益调节，并基于全Cosserat杆动力学完成连续状态估计。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在绳驱软体机器人上验证了29种传感器测量组合，揭示了不同测量的最佳布置规律，且计算速度达到实时的2.56至4.53倍。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一个直接由完整Cosserat杆动力学导出的耗散观测器统一框架，可无重新设计地兼容任意类型与空间分布的测量，并系统开展增益整定与测量布置研究。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于能量耗散构造通用观测器，支持边界、内部及分布式区间上的位姿、线/角速度、应变、应变率、力与力矩测量，包含微分与比例-微分修正模式，用弹簧-质量类比进行增益缩放，并做数值扫描与腱驱软体机器人上29种修正组合的实验验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值扫描表明收敛时间随微分增益先减后增并存在明确最优，缩放后的最优微分增益与比例增益近似线性，速度测量宜置于末端而力/应变率测量宜置于基部；实验中比例修正提升模型不确定下的精度，位姿测量贡献最大、应变传感起补充作用，29种组合平均快于实时2.56至4.53倍。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Soft continuum robots have infinite-dimensional states, but sensing is discrete, heterogeneous, and spatially sparse. Existing dynamic estimators often restrict measurement types and locations. We present a dissipative observer framework derived directly from full Cosserat rod dynamics. A common energy-dissipation construction accepts any available combination of pose, linear and angular velocity, strain, strain rate, force, and moment measurements at boundaries, interior points, or over distributed intervals without observer redesign. This flexibility enables systematic gain-tuning and measurement-placement studies. Wrench corrections support derivative (D) and proportional--derivative (PD) modes. We simplify PD tuning through gain scaling based on a spring--mass analogy. Numerical sweeps show that convergence time first decreases then increases with D gain across all tested correction families and locations, yielding well-defined optima. This convexity also holds for PD modes at fixed P gain. Optimal scaled D gain varies approximately linearly with P gain. Fitting this empirical relation reduces two-dimensional PD tuning to P-gain selection. Spatial sweeps of D modes show that velocity measurements favor the tip, while wrench and strain rate measurements favor the base. Toward opposite ends, external corrections require rapidly increasing gains to maintain convergence speed, risking numerical instability. Internal corrections lose convergence speed with little benefit from gain adjustment. Experiments evaluate 29 correction combinations on a tendon-driven robot under approximate calibration. Proportional correction improves accuracy under model uncertainty. Well-placed pose measurements provide the main accuracy benefit, complemented by strain sensing. All 29 combinations run 2.56--4.53 times faster than real time on average.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Zheng2026261232856,
+      title={A Unified Dissipative Observer Framework for Dynamic State Estimation of Soft Continuum Robots},
+      author={Tongjia Zheng and Jessica Burgner-Kahrs},
+      year={2026},
+      eprint={2612.32856v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.32856v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.33983v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                11. <a href="http://arxiv.org/abs/2612.33983v1" style="color:#0b5cab;text-decoration:none;">Toward Autonomous Navigation for Agriculture Robots in Orchard Farming</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Cong-Thanh Vu, Hsin-Chia Chen, Yen-Chen Liu</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SP (Signal Processing)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.33983v1 &nbsp;|&nbsp; 首发日期: 2026-12-21 04:20 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.33983v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.33983v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 2</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key sensor fusion</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在果树茂密的果园里，普通的自动驾驶小车容易因为树木遮挡而丢失卫星信号，或者因为果树长得歪歪扭扭而迷路撞树。为了解决这个问题，研究人员给小车装上了两对‘眼睛’（立体相机）并融合了多种测距感应器，还配了一个更聪明的‘大脑’控制器。这样一来，即便头顶的定位信号突然断了，或者身边偶尔缺了一两棵树，小车也能不慌不乱地顺着果树行平稳穿梭，顺利完成喷农药等任务。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        果园里喷药很费人工,但让机器自己走也不容易:树荫下定位信号飘、树和杂物挡路、果树还长得不齐,机器很容易跑偏。作者做了一台会自己看路的喷药小车,用两个摄像头认树,再把几种定位办法互相印证,还把几种走法合成一套、中途不用切换。这样就算信号断了或看不见树,它也能顺着树行稳稳走下去把药喷完,并且在真实果园里试过了。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Accepted and presented at the 2024 IEEE International Conference on Recent Advances in Systems Science and Engineering (RASSE)</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种基于动态窗口法（DWA）的新型混合控制器与多源感知框架，无需在行跟踪和轨迹跟踪间切换模式即可应对果树缺失和卫星信号中断。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 结合双立体相机视觉识别、RTK-GNSS、视觉里程计与IMU多传感器融合定位，并基于ROS2设计实现了软硬件系统与混合运动控制算法。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 仿真和真实果园实验表明，该系统能在复杂遮挡和弱信号环境下实现高精度的自主巡航与农药喷洒。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种融合双目视觉作物识别与RTK-GNSS、视觉里程计和IMU传感器融合定位的导航框架,并设计基于改进DWA的统一混合控制器,消除行跟随与参考轨迹跟踪等控制模式间的切换需求。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用双立体相机视觉信息识别果树并完成行间定位导航,结合RTK-GNSS、视觉里程计与IMU进行融合定位,基于ROS2实现改进DWA混合控制器,并在多类复杂仿真环境及真实果园中开展验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 仿真与真实果园实验表明,即使定位信号受干扰或局部区域检测不到果树,机器人仍能高效顺行导航并完成喷药任务,验证了所提系统的有效性。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        The agricultural sector is increasingly embracing automation for key operations such as planting, harvesting, and pesticide spraying. However, the effectiveness of these systems often depends on specific environmental conditions. Navigating through orchards with automated systems using RTK-GNSS or row tracking can be challenging due to factors such as uneven crop distribution, environmental obstacles, and signal instability under tree canopies. In this study, we present the design and development of an autonomous agricultural robot intended to navigate orchards and assist with pesticide spraying tasks. We propose an innovative navigation framework that utilizes visual information from two stereo cameras to identify crops. The localization system integrates <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">sensor fusion</mark>, combining RTK-GNSS, visual odometry, and IMU data for enhanced accuracy. Additionally, we introduce a novel hybrid controller based on the Dynamic Window Approach (DWA), enabling the robot to efficiently follow fruit tree rows even when positioning signals are disrupted or trees are not detectable in certain areas. This eliminates the need to switch between control modes such as row following or reference <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark>. The proposed method has been implemented on ROS2 and validated through simulations in various complex environments. Furthermore, real-world experiments were conducted in actual fruit orchards, demonstrating the efficacy of the proposed system. The hardware and software modules are also detailed in this study.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Vu2026261233983,
+      title={Toward Autonomous Navigation for Agriculture Robots in Orchard Farming},
+      author={Cong-Thanh Vu and Hsin-Chia Chen and Yen-Chen Liu},
+      year={2026},
+      eprint={2612.33983v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.33983v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.40768v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                12. <a href="http://arxiv.org/abs/2612.40768v1" style="color:#0b5cab;text-decoration:none;">A Tropical Linear Approximation Framework and the Tropical Inversion Problem</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Ioannis Kordonis, Petros Maragos</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">math.OC (Optimization and Control)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">math.AG</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.40768v1 &nbsp;|&nbsp; 首发日期: 2026-12-24 11:02 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.40768v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.40768v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中很多问题——比如根据带噪音的出行时间反推道路的真实状况、给用户做推荐——都需要从一堆乱糟糟的观测数据里倒推出背后隐藏的东西，但这类问题又难又杂，一直缺一个统一好用的工具。作者把所有这类倒推问题归拢成一个统一框架，并证明许多看似不相关的问题（做决策时反复用到的方程、数据拆解、用折线拟合数据）都能套进这个框架一起处理；由于精确求解太费劲，他们设计了几套快速求近似解的算法，实际算例显示效果不错，能用在道路状态估计和推荐系统上。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        在现实生活中，比如通过带有误差的最短路况反推真实的道路堵塞程度，或者根据复杂的行为数据推断用户的潜在喜好，往往很难从最终结果倒推底层原因。这篇论文打造了一套通用的逆向反推工具箱，把多种不同领域的繁琐难题打包成同一种标准题型来处理，并设计了高效实用的快速求解办法。这样一来，即使面对复杂杂乱的观测数据，系统也能又快又准地推算出背后的真实状态。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现实中很多数据关系像“取最大值或最小值”的复杂规则，想从结果反推原因很难，比如根据最短路径测量猜路网状态或做推荐。这篇论文提出一个统一办法，把几种这类反推问题归到一个核心问题里，并设计了近似求解的算法，即使问题本身很难也能给出可用的近似结果。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 以热带反演问题（TIP）为核心构建统一近似框架，将Bellman方程、热带矩阵分解（TMF）、凸分段线性拟合等重要问题归约到TIP，并证明TIP为NP-hard。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 推导TIP精确可解的必要条件并识别若干可建立充分条件的问题类别，将上述问题归约到TIP，在证明NP-hard后开发近似反演算法，并用数值例子验证理论结果与算法行为。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值实验验证了理论结果与所提方法的行为；在带噪最短路径测量的潜在道路网络状态估计与推荐系统两个应用上展示了方法的实用性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了以热带求逆问题（TIP）为核心的热带线性近似统一框架，证明了其NP难特性并将动态规划贝尔曼方程、分段线性拟合等问题规约其中。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 推导TIP精确解的充要条件并证明其计算复杂度，进而针对难解性设计了多种热带近似求逆算法。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数值实验与实际案例表明，所提算法能有效应用于带噪最短路径下的路网状态估计和推荐系统等场景。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了以热带求逆问题（TIP）为中心的统一近似框架，将贝尔曼方程、热带矩阵分解和凸分段线性拟合等问题归约到TIP并给出近似求解算法。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 先推导精确可解的必要条件并识别可建立充分条件的类别，证明TIP的NP难性后开发多种近似反演算法，并用数值实验和路网状态估计、推荐系统应用验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> TIP是NP难的，但所提出的近似反演算法能有效处理多种相关近似问题，并在含噪最短路径的路网状态估计与推荐系统中展示了实用性。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper presents a unified framework for several approximation problems involving data described by tropical mappings, viewed as vectors of tropical polynomials. At the center of the framework is the Tropical Inversion Problem (TIP). We first derive necessary conditions for exact solvability and identify several classes for which sufficient conditions can be established. We then show that a number of important problems can be reduced to TIP, including Bellman equations arising in dynamic programming, Tropical Matrix Factorization (TMF), and convex piecewise-linear fitting. After establishing that TIP is NP-hard, we develop several algorithms for approximate inversion. Numerical examples illustrate the theoretical results and the behavior of the proposed methods. Finally, we present some applications in latent road-network <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> from noisy shortest-path measurements and recommendation systems.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Kordonis2026261240768,
+      title={A Tropical Linear Approximation Framework and the Tropical Inversion Problem},
+      author={Ioannis Kordonis and Petros Maragos},
+      year={2026},
+      eprint={2612.40768v1},
+      archivePrefix={arXiv},
+      primaryClass={math.OC},
+      url={http://arxiv.org/abs/2612.40768v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.39577v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                13. <a href="http://arxiv.org/abs/2612.39577v1" style="color:#0b5cab;text-decoration:none;">Event-Triggered Adaptive Neural Dynamic Surface Control with Butterworth Filtering for Six-DOF Manipulator Tracking</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Khac Long Nguyen, An Nguyen Huu, Nhat Dan Nguyen, Thuy Vo Thi Cam, Hai Le Xuan</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">eess.SY (Systems and Control)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.39577v1 &nbsp;|&nbsp; 首发日期: 2026-12-23 17:32 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.39577v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.39577v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        工厂里的机械臂要按预定轨迹干活,可它的真实动态很难精确建模,负载变化、磕碰这类外界干扰还会让它跑偏;老办法还得不停地给电机刷新指令,既费通信和算力,指令里的毛刺也会加剧执行器磨损。论文让一个自学习模块在线补偿那些说不清的偏差,用平滑滤波把虚拟速度指令里快速抖动的毛刺压下去(省去对原指令直接求导),并且采用「旧指令先保持、偏差攒够才发新指令」的触发机制。实际好处是:指令刷新次数减少了一半以上,跟踪照样精准,电机指令更平滑、执行器负担更小。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机械臂在工作时容易受外力晃动干扰，而且控制电脑如果时刻都在高频计算和下达指令，不仅系统负担极重，机器关节也容易抖动受损。研究人员设计了一种智能省力法，让机械臂只在动作偏差达到一定程度时才更新控制指令，并把指令修整得更加柔和顺滑。这样既能让机械臂减少一半以上的计算和指令传输量，又能保证它干活时依然精准平稳。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        多关节机械臂在实际工作时会受到抖动和外界干扰，轨迹容易跑偏；如果控制指令一直频繁更新，还会增加计算和通信负担。这篇论文用平滑处理后的指令配合“只在必要时才更新”的控制方式，让机械臂在保持跟踪效果的同时，大幅减少指令更新次数。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Accepted and presented at IEEE RIVF 2026, Hanoi, Vietnam, December 18-20, 2026</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出事件触发自适应神经动态面控制与二阶巴特沃斯滤波相结合的方案(ET-BF-ANDSC),在动态不确定与外界扰动下实现六自由度机械臂轨迹跟踪,兼具事件触发的低更新率与巴特沃斯滤波的强高频衰减。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 用自适应RBF神经网络逼近集总不确定性,二阶巴特沃斯滤波器平滑虚拟速度指令以避免对原指令直接微分,按候选与保持扭矩指令之差达到预设阈值触发更新并保持扭矩指令,通过Lyapunov分析给出UUB的充分条件与事件间隔的正下界。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 对比仿真中事件触发使扭矩指令更新次数减少52.9%,两种方案在扰动区间的全关节位置RMSE均为0.07467 rad;相比一阶滤波,巴特沃斯滤波高频衰减更强、归一化RMS扭矩速率最多降低4.25%,但相位滞后更大。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种结合二阶巴特沃斯滤波与事件触发机制的六自由度机械臂自适应神经动态面控制方案。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用RBF神经网络估计系统不确定性与扰动，通过二阶巴特沃斯滤波器衰减高频指令并规避直接求导，同时设置触发阈值实现非周期性的按需力矩更新。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 仿真表明该方法在保持相同跟踪精度（全关节RMSE为0.07467 rad）的情况下，将力矩更新次数减少了52.9%，且有效平滑了力矩输出。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种结合二阶Butterworth滤波器的事件触发自适应神经网络动态面控制方案（ET-BF-ANDSC），用于六自由度机械臂在动态不确定性和外部扰动下的轨迹跟踪。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用RBF神经网络逼近集总不确定性，用Butterworth滤波器降低虚拟速度指令中的高频分量以避免直接微分，并通过候选指令与保持指令之差超过阈值来触发转矩指令更新，同时用Lyapunov分析给出一致最终有界性和事件间隔正下界的充分条件。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 对比仿真中，事件触发更新使转矩指令更新次数减少52.9%，且两种方案在受扰区间的全关节位置RMSE均为0.07467 rad；与一阶滤波相比，Butterworth滤波高频衰减更强，归一化RMS转矩变化率最多降低4.25%，但相位滞后更大。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper proposes an event-triggered adaptive neural dynamic surface control scheme with a second-order Butterworth filter (ET-BF-ANDSC) for <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> of a six-DOF manipulator under dynamic uncertainties and external disturbances. An adaptive radial basis function neural network (RBFNN) approximates the lumped uncertainty, while the Butterworth filter reduces the amplitude of high-frequency components in the virtual velocity command, avoiding direct differentiation of the original command. The torque command is held between updates, which are triggered when the difference between the candidate and held commands reaches a prescribed threshold. Lyapunov analysis yields sufficient conditions for uniform ultimate boundedness (UUB) and a positive lower bound on inter-event times. In comparative simulations, event-triggered updating reduces the number of torque-command updates by 52.9%, with both schemes yielding an all-joint position RMSE of 0.07467 rad over the disturbed interval. Compared with first-order filtering, Butterworth filtering yields stronger high-frequency attenuation and up to 4.25% lower normalized RMS torque rate, with greater phase lag.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Nguyen2026261239577,
+      title={Event-Triggered Adaptive Neural Dynamic Surface Control with Butterworth Filtering for Six-DOF Manipulator Tracking},
+      author={Khac Long Nguyen and An Nguyen Huu and Nhat Dan Nguyen and Thuy Vo Thi Cam and Hai Le Xuan},
+      year={2026},
+      eprint={2612.39577v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.39577v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.38854v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                14. <a href="http://arxiv.org/abs/2612.38854v1" style="color:#0b5cab;text-decoration:none;">RoboChief: A Highly Dynamic Holonomic Robot Platform for Logistics and Multi-Robot Research</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Dirk Höning, Aaron Xavier, Julia Freytag, Karol Piotr Rösner, Nils Gramse, Jan Knipschild, Benedikt Pschera, Rico Ahlbäumer, Frido Feldmeier, Jérôme Rutinowski, Marvin Wiedemann, Jan Emmerich, Moritz Roidl, Alice Kirchheim</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.38854v1 &nbsp;|&nbsp; 首发日期: 2026-12-23 11:13 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.38854v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.38854v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        搞物流和多机器人研究的团队,需要一台能在室内又快又灵活跑动的小车——最好能横着走、原地转圈,但市面上能同时做到高速又灵活的研究平台要么太贵,要么用的都是不开放的技术。RoboChief 用三个轮子和普通现成零件拼出一台便宜小车,任何方向都能快速移动,想加装设备、换更强的电脑也很容易。实测它最快能跑到每秒 8.7 米,跟着路线走的误差也大幅降低,而且整套控制代码免费公开,别人可以直接拿来用。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        做科研时如果想用那种既能朝任意方向灵活横移、又跑得飞快的小车，市面上的现成产品往往非常昂贵，还不方便自由改装。为了解决这个问题，研究人员用随手能买到的平价通用零件造出了一款模块化小车。这样既大幅降低了造价、方便随意加装新设备，又能让小车跑出极高的速度，让普通实验室也能低成本搞高端研究。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现在很多能在室内快速灵活移动的机器人要么很贵，要么依赖厂商专用部件，做研究和物流实验时不容易用得起、改得动。这篇论文做了一台小巧便宜、能朝任意方向移动的地面机器人，用常见零件和模块化结构，方便加装传感器和计算设备，还把控制软件等资料开放出来。实际测试中它最高能跑到每秒八点七米，在高速行驶时也能较准确地跟着预定路线走，并兼顾载重和续航表现。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 RoboChief——一种基于三轮全向(Kiwi)驱动与商用器件的低成本模块化高动态室内移动机器人平台,软硬件开源,并以加速度前馈显著降低轨迹跟踪误差。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 默认配置以运行 ROS 2 的 Linux 单板机直接控制三路无刷电机(FOC);独立案例以异构 SoC 专用实时固件替代 ROS 2 控制路径;通过变速度轨迹跟踪、负载-电流-速度包络与续航实验表征平台性能。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 平台最高速度达 8.7 m/s;加速度前馈将 5 m/s 时平均轨迹跟踪误差从 30.4 cm 降至 8.4 cm;控制栈、URDF 模型与模拟硬件接口已开源,硬件设计随后发布。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 设计并开源了一款基于通用市售硬件的高动态全向移动机器人平台RoboChief，兼顾了低成本、高航速与易扩展的软硬件架构。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用三轮全向底盘与磁场定向控制（FOC）无刷电机，通过单板机运行ROS 2实施控制，并结合异构SoC实时固件与加速度前馈算法进行轨迹跟踪优化。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 该平台最高速度可达8.7 m/s，且加速度前馈在5 m/s高速下将平均跟踪误差显著降低至8.4 cm，展现出优异的高动态性能与运动精度。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 RoboChief——一种紧凑、低成本、模块化的全向移动机器人平台，配套开源控制栈、URDF 描述与纯软件仿真接口，并给出基于异构 SoC 的实时控制变体。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用三轮全向（Kiwi）驱动与通用组件，默认由运行 ROS 2 的 Linux 单板计算机直接控制三个采用磁场定向控制的电机控制器，并通过多速度轨迹跟踪、负载—电流—速度包络和续航实验进行系统表征，另实现基于异构 SoC 实时固件的变体。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 平台最高速度达 8.7 m/s，加速度前馈将 5 m/s 下的平均轨迹跟踪误差从 30.4 cm 降至 8.4 cm，并给出了负载—电流—速度运行包络与续航特性。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper presents RoboChief, a compact, affordable omnidirectional ground robot for agile indoor navigation. Existing research platforms that combine holonomic mobility with high speed are often expensive or rely on proprietary hardware. RoboChief instead pairs a three-wheel omnidirectional (Kiwi) drive with commodity components in a modular layout that allows additional sensors and compute to be integrated with little effort. In its default configuration, a Linux Single Board Computer (SBC) running Robot Operating System 2 (ROS 2) directly commands three motor controllers operating brushless motors using Field-Oriented Control (FOC). As an independent case study, we further present a real-time variant that replaces the ROS 2 control path with dedicated real-time firmware on a heterogeneous system-on-chip. The platform is characterised through systematic experiments on <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> at various velocities, the payload-current-speed operating envelope, and runtime endurance. It reached 8.7 m/s, and acceleration feedforward reduced the mean tracking error at 5 m/s from 30.4 to 8.4 cm. The control stack, the URDF robot descriptions, and a mock hardware interface for software-only experimentation are released as open source, with the hardware design to follow.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Hning2026261238854,
+      title={RoboChief: A Highly Dynamic Holonomic Robot Platform for Logistics and Multi-Robot Research},
+      author={Dirk Höning and Aaron Xavier and Julia Freytag and Karol Piotr Rösner and Nils Gramse and Jan Knipschild and Benedikt Pschera and Rico Ahlbäumer and Frido Feldmeier and Jérôme Rutinowski and Marvin Wiedemann and Jan Emmerich and Moritz Roidl and Alice Kirchheim},
+      year={2026},
+      eprint={2612.38854v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.38854v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36724v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                15. <a href="http://arxiv.org/abs/2612.36724v1" style="color:#0b5cab;text-decoration:none;">Spatio-Temporal GraphSAGE Framework for Generalizable Power Grid Representations</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Liana Toderean, Tudor Cioara, Vasilis Michalakopoulos, Elissaios Sarmas, Ionut Anghel</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.AI (Artificial Intelligence)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36724v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 10:29 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36724v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36724v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        电力公司运营电网需要AI干很多活，比如预测未来用电需求和估算电网运行状态。传统做法是每个任务、每个电网都得单独训练一个模型，电网一变或者新任务一来就得从头再来，费钱又费时间。这篇论文让一个模型给每个电网设备（比如变压器、线路）学出一张通用的“数字身份证”，记录设备随时间怎么变化、它有什么物理特性、以及它和邻居设备怎么连接，这样训练好的一个模型就能干多种任务，甚至不用重新训练就能直接套到一个完全陌生的电网上。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现在的电网结构非常复杂且经常变化，过去针对不同任务或换个新电网就得从头开发一套专用模型，既费时间又耗成本。这项研究设计了一种通用的特征提取方法，把电网各个部件的运行变化和连接关系统一打包学习。这样训练出来的模型不仅能同时应对预测电量和评估状态等多种任务，还能直接应用到之前从未见过的全新电网中，省去了反复重新搭建的麻烦。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        电网规模越来越大、结构各不相同，想做一个通用的电网智能系统很难，因为换一张电网或者换一个任务，往往就得重新训练一套模型。这篇论文想出一个办法：把电网上每个部分的运行变化、自身特性和它与周围线路的连接关系统一学成一种通用的描述，让一次学到的知识能直接用到多种预测和状态判断任务上，甚至能直接搬到没见过的电网上用。好处是大部分情况下效果和专门为单一任务训练的模型差不多，省去了反复训练，不过换到全新电网时效果还不够稳定，还需要更多验证。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Accepted as a poster at the NeurIPS 2026 Workshop on AI Foundations for Power Grids: From Models to Deployment at Scale (AI4PowerGrids), Sydney, Australia</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种面向电网基础模型的异构图SAGE框架，通过边消息传递聚合网络上下文，结合时序行为与物理属性学习电网元素的通用表征token，并采用多目标联合训练以鼓励通用表征。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用异构图SAGE架构，通过边消息传递获取网络上下文，将时序行为与物理属性融合为元素token，多目标联合训练，在ACTIVSg两个电网的多步预测与状态估计任务上评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在两个ACTIVSg电网上，模型在多数情况下达到与任务专用基线相当的性能，并支持对未见电网的零样本迁移；表明所学表征可跨任务、跨拓扑应用，但在未见电网上的表征质量仍需进一步验证。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种融合物理属性、时序行为与拓扑上下文的异构时空 GraphSAGE 框架，用于构建高泛化性的电网元件基础表征。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过图节点间的消息传递捕获电网拓扑网络环境，并结合多目标联合优化策略进行端到端表征学习。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验表明该模型在多时步预测和状态估计上表现与专用基线相当，初步具备跨拓扑零样本迁移能力，但在未知电网上的表征质量仍需进一步验证。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种异构GraphSAGE时空框架，融合时序行为、物理属性与边消息传递获得的网络上下文，学习可跨任务、跨拓扑复用的电网元素通用表示token。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 以异构图刻画电网多种元素及其连接，通过GraphSAGE边消息传递聚合邻域上下文并与时序特征、物理属性结合生成元素token，采用多目标联合训练促进通用表示，在两个ACTIVSg电网上用多步预测与状态估计（含零样本迁移）进行评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 多数评测情形下性能与任务专用基线相当，并支持向未见电网的零样本迁移，但其在未见电网上的表示质量仍需进一步证据。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        To address the need for generalizable representation in foundational grid models, we propose a heterogeneous GraphSAGE framework that learns tokens for grid elements representation by combining temporal behaviour and physical attributes with network context obtained through edge message passing. The model is jointly trained with multiple objectives to encourage general-purpose representations, and is evaluated on multi-horizon forecasting and <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark>. Across two ACTIVSg grids, the model achieves in most cases performance comparable to task specific baselines while supporting zero-shot transfer to an unseen grid. The results suggest that the learned representations can be applied across tasks and topologies, but their quality on unseen grids needs further evidence.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Toderean2026261236724,
+      title={Spatio-Temporal GraphSAGE Framework for Generalizable Power Grid Representations},
+      author={Liana Toderean and Tudor Cioara and Vasilis Michalakopoulos and Elissaios Sarmas and Ionut Anghel},
+      year={2026},
+      eprint={2612.36724v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.36724v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36544v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                16. <a href="http://arxiv.org/abs/2612.36544v1" style="color:#0b5cab;text-decoration:none;">Multi-Domain Scenario Specification and Simulation</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Mihaela-Larisa Clement, Ezio Bartocci, Michele Chiari, Alessio Gambi, Cristinel Mateis, Dejan Nickovic, Benjamin Rainer</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.MA (Multiagent Systems)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36544v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 08:32 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36544v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36544v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现在让天上的无人机、地上的无人车和水里的无人船一起协同救灾或运送物资越来越常见，但现有的电脑模拟软件通常只能单独测其中一种，没法把海陆空不同设备放在同一个虚拟场景里联合演练。这篇论文专门设计了一套通用的场景指挥语言和测试平台，只要写好任务规则，平台就能自动把指令变成逼真的多兵种联合演习动画并检查执行效果，大大省去了换个环境就得重写测试代码的麻烦。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        现在很多救援、巡逻和送货任务需要空中、地面和水上的机器一起配合，但现有测试办法大多只能分别测一种机器，没法把这种协同任务整体演练。作者做了一个专门的描述工具和自动生成模拟演练的系统：人只要把任务要求写清楚，系统就能自动安排各台机器的行动并在电脑里逼真地跑起来，还能检查是否按要求完成。这样不用改任务描述，就能在不同环境和不同安排方式下反复测试，省时安全，也更容易发现问题。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了首个支持异构跨域（陆海空）自主系统协同场景定义的声明式规范语言CommanDSL及其仿真测试框架Command。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用CommanDSL对异构智能体、动作及三维空间关系进行建模，并通过Command框架自动生成运动规划、开展高保真物理仿真轨迹跟踪与运行时监控验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在5种环境中成功执行了7个跨域场景，证实该框架无需修改场景定义即可跨环境、跨规划器高效评估异构多智能体系统。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了声明式多域场景规约语言 CommanDSL 与自动转译为高保真仿真的 Command 框架，填补异构多域协同场景测试空白。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 通过类型化智能体、领域动作和航向相对空间关系声明协同场景，Command 生成运动规划、轨迹跟踪执行并用运行时监控验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在5个环境中生成7个多域场景，实验表明可高效实例化并执行有效场景，且无需修改场景描述即可适配不同环境和规划器配置，支持系统评估。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Multi-domain autonomous systems, in which heterogeneous agents, such as unmanned aerial vehicles, ground vehicles, and ships operate together, are becoming central in many critical domains, including disaster response, environmental monitoring, and logistics. Scenario-based testing in simulation environments provides a safe and efficient means of validating these systems across diverse operational situations. However, existing scenario-based testing frameworks predominantly target individual domains and lack support for specifying and executing multi-domain scenarios involving heterogeneous autonomous systems. We bridge this gap by introducing CommanDSL, a declarative multi-domain scenario specification language and Command, a framework for automatically translating CommanDSL scenario descriptions into high-fidelity simulations. CommanDSL enables the specification of cooperative scenarios in three-dimensional environments by providing typed agents, domain-specific actions, and heading-relative spatial relations to express mission objectives and constraints. Command concretizes CommanDSL scenarios by generating motion plans, executing them through <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark> in physically accurate simulations, and validating the resulting executions using runtime monitoring. We illustrate CommanDSL and Command by generating seven multi-domain scenarios across five environments. Our experiments demonstrate Command&#x27;s ability to efficiently instantiate and execute valid multi-domain scenarios across different environments and planner configurations, enabling systematic evaluation of heterogeneous multi-agent autonomous systems without modifying the underlying scenario specifications.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Clement2026261236544,
+      title={Multi-Domain Scenario Specification and Simulation},
+      author={Mihaela-Larisa Clement and Ezio Bartocci and Michele Chiari and Alessio Gambi and Cristinel Mateis and Dejan Nickovic and Benjamin Rainer},
+      year={2026},
+      eprint={2612.36544v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.36544v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36339v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                17. <a href="http://arxiv.org/abs/2612.36339v1" style="color:#0b5cab;text-decoration:none;">Stealthy Control: Semi-autonomous Motion Navigation for Rigid-body Networks on $SE(3)$</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Reiji Terunuma, Yuki Onishi, Yuki Monden, Martina Mammarella, Takeshi Hatanaka, Fabrizio Dabbene</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.HC (Human-Computer Interaction)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.MA (Multiagent Systems)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36339v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 05:56 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36339v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36339v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        一个人如果要同时遥控一大群机器人会非常手忙脚乱，但完全放手让机器人自己走，它们在复杂环境里又容易犯傻。这篇论文想出了一个办法，让人只需要像指挥整体一样把控队伍的平均位置和朝向，而各个机器人则在底下悄悄自动调整队形来避开障碍或分散站位，既极大减轻了人的操作负担，又绝不会跑偏人的大方向。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        很多机器人一起干活时，环境一旦变得复杂多变，完全靠它们自己往往不够灵活，而让人逐个去指挥又太费劲。这篇论文的办法是让人只负责把握整个机器人队伍的“中心”往哪儿走，各个机器人自己在下面协调动作，尽量让这个中心保持不被带偏。这样人只需要表达大致意图，机器人负责具体配合，在复杂环境里更容易完成覆盖和避障等任务。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: This work has been submitted to Elsevier for possible publication</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种面向三维刚体系统的隐形控制半自主框架，首次在理论上实现了人类操纵编队平均位姿与机器人自主协同运动的完全解耦。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于李群理论引入Karcher均值定义平均姿态，推导出维持平均位姿不变的自主控制约束条件，并将其从三维旋转统一拓展至刚体运动群SE(3)。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 人在回路的仿真验证表明，操作员能够稳定引导编队整体航向，同时机器人能够自主且互不干扰地完成区域覆盖与避障任务。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种“隐蔽控制”半自主框架，以Karcher均值定义平均姿态并推导其在自主输入下保持不变的条件，进而将平移与旋转统一扩展到刚体网络的SE(3)运动控制。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 基于Karcher均值推导平均姿态不变条件，结合平移运动构建SE(3)半自主控制框架，并通过覆盖控制与避障两类人机在环仿真验证。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 仿真结果表明，操作者仅导航平均位姿即可实现多机器人协调运动，并能有效完成覆盖控制与避障任务。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        This paper presents a novel semi-autonomous control framework, called stealthy control, for human-robot interaction in multi-robot systems. While fully autonomous multi-robot systems remain limited in dynamic and unstructured environments, semi-autonomous approaches that leverage the flexible reasoning and situational awareness of a human operator can substantially improve task performance. In stealthy control, a human operator navigates the average pose of the robots, and the robots autonomously coordinate overall motion to keep this average pose invariant, thereby decoupling the human&#x27;s navigation intent from the individual robots&#x27; motions. This study applies the Karcher mean as the average attitude, and derives the condition for stealthy control on the special orthogonal group $SO(3)$ from the requirement that the Karcher mean remains invariant with respect to the autonomous inputs. The resulting rotational framework is then combined with translational motion, extending stealthy control to rigid-body motion on the special Euclidean group $SE(3)$ and unifying translation and rotation within a single framework. The effectiveness of the proposed approach is demonstrated through two human-in-the-loop simulations combining navigation with coverage control and <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark>, respectively.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Terunuma2026261236339,
+      title={Stealthy Control: Semi-autonomous Motion Navigation for Rigid-body Networks on $SE(3)$},
+      author={Reiji Terunuma and Yuki Onishi and Yuki Monden and Martina Mammarella and Takeshi Hatanaka and Fabrizio Dabbene},
+      year={2026},
+      eprint={2612.36339v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.36339v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36274v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                18. <a href="http://arxiv.org/abs/2612.36274v1" style="color:#0b5cab;text-decoration:none;">BTS-Flow:Modeling Multimodal Sequences as Heterogeneous Observations of Continuous Latent Dynamics</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Chunlei Meng, Yiyong Xiao, Pengbin Feng, Jacqueline J. Pang, Zhenyu Yu, Chih-Ting Liao, Chun Ouyang, Zhongxue Gan</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.LG (Machine Learning)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.MM</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36274v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 04:44 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36274v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36274v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key state estimation</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        看视频做判断这类任务里，画面、声音、文字出现的节奏和频率完全不一样，老办法却把它们硬凑到同一个时间框架里一起处理，结果只要数据的疏密或出现顺序一变，预测就忽好忽坏。这篇论文换了个思路：所有这些不同来源的信息，其实都是对同一个背后连续变化的过程在不同时刻、不同角度的观察。于是他们造了一个随时间连续推算的模型，有新信息进来就更新判断，没信息时也按时间自然推进，实际用起来预测更准，而且不管数据怎么取、什么时候来，结果都更稳。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        我们看视频时，画面、声音和字幕出现的节奏往往各不相同，以往机器很难把这些快慢不一的信息完美融合起来。这篇研究让机器在心里建立了一条随现实时间平滑流动的“认知线”，任何模态一旦有新动静就随时更新它。这样做的好处是，哪怕视频卡顿掉帧、信息断断续续，机器也能准确理解内容，不会轻易受到干扰。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        很多场景需要同时看声音、表情和文字来判断一个人的态度，但这些信息出现的早晚和疏密并不一致，现有做法常把它们硬凑成整齐同步的样子，结果容易受采集时间安排影响。论文的办法是把这些信息看成同一个连续变化过程在不同时刻留下的观察，有新信息就更新判断、没有就沿用原来的判断。这样实际用起来判断更准，也不那么挑信息什么时候来、来得多不多。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出 BTS-Flow，将多模态序列建模为对共享连续潜动态的异构观测，用连续时间状态估计在观测事件间传播潜状态、新证据到达时修正，从而把任务信息的时间演变与模态相关的观测网格解耦。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 连续时间状态估计模型在观测事件间传播潜状态并在新多模态证据到达时修正估计；模态特定观测函数连接共享潜状态到各模态表示空间，状态相关与私有成分的分解让模态残余信息留在公共动态之外；对声学与视觉流，基于时间戳的局部导数约束表示变化与潜速度经观测函数的前推一致；语言保持事件化，仅通过观测更新进入潜状态。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在 CMU-MOSI、CMU-MOSEI 和 CH-SIMS-v2 上，BTS-Flow 超过最强基线；对观测调度变化与测试时时间稀疏化的敏感性更低，留出观测推断与速度一致性分析支持其时间行为，验证了将多模态序列作为连续潜动态异构观测这一归纳原则对时间异构多模态学习的有效性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了将异构多模态序列建模为单一连续时间潜在动力学过程观测值的表征框架，有效解耦了共享演变动力学与各模态专属信息。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 设计了连续时间状态估计模型BTS-Flow，利用时间戳局部导数约束视听流的动态变化，并在离散观测事件到达时更新共享潜在状态。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在CMU-MOSI、MOSEI等基准上超越了现有最优模型，且在采样时间改变和时域稀疏化测试中展现出更强的抗干扰稳健性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出将多模态序列建模为连续潜在动力学的异构观测，并实例化为BTS-Flow连续时间状态估计模型。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 在观测事件之间传播共享潜在状态，新证据到来时更新，声视觉流用时间戳局部导数约束观测表示变化与潜在速度的一致性，语言作为事件值仅通过观测更新进入状态。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在CMU-MOSI、CMU-MOSEI和CH-SIMS-v2上优于最强基线，且对观测时间表变化和测试时时间稀疏化更不敏感，留出观测推理与速度一致性分析支持其时间建模假设。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Multimodal sequences involve two temporal structures that are often treated as one: the evolution of task-relevant information over time and the modality-dependent grids on which that information is observed. We study a formulation in which temporally evolving multimodal evidence is represented as heterogeneous observations of a shared latent process indexed by chronological time. We instantiate this formulation with Behavioral-Time Semantic Flow (BTS-Flow), a continuous time <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">state estimation</mark> model that propagates a latent state between observation events and revises its estimate when new multimodal evidence becomes available. Modality specific observation functions connect the shared latent state to distinct representation spaces, while a decomposition into state related and private components allows modality dependent residual information to remain outside the common dynamics. For acoustic and visual streams, timestamp based local derivatives provide an additional constraint that relates observed representation changes to the pushforward of the latent velocity through the corresponding observation functions. Language remains event valued and enters the latent state only through observation updates. Across CMU-MOSI, CMU-MOSEI, and CH-SIMS-v2, BTS-Flow improves standard predictive metrics over the strongest reported baselines. More importantly, controlled changes to observation schedules and test time temporal sparsification show lower sensitivity to the sampling grid, while held out observation inference and velocity consistency analyses support the temporal behavior implied by the formulation. These results provide empirical evidence that modeling multimodal sequences as heterogeneous observations of continuous latent dynamics is a useful inductive principle for temporally heterogeneous multimodal learning.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Meng2026261236274,
+      title={BTS-Flow:Modeling Multimodal Sequences as Heterogeneous Observations of Continuous Latent Dynamics},
+      author={Chunlei Meng and Yiyong Xiao and Pengbin Feng and Jacqueline J. Pang and Zhenyu Yu and Chih-Ting Liao and Chun Ouyang and Zhongxue Gan},
+      year={2026},
+      eprint={2612.36274v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={http://arxiv.org/abs/2612.36274v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36192v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                19. <a href="http://arxiv.org/abs/2612.36192v1" style="color:#0b5cab;text-decoration:none;">SLoHa: A 4D Human Locomotion Dataset of Scene-constrained Large-object Handling via a Democratic Data Acquisition Solution</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Anran Lin, Chenghong Li, Yiwei Zuo, Yanxi Du, Mutian Xu, Yebin Liu, Xiaoguang Han</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span><span style="background:#eef3fa;color:#0b5cab;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.CV (Computer Vision and Pattern Recognition)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36192v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 03:20 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36192v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36192v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key obstacle avoidance</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人要是想帮人搬大件东西穿过堆满杂物的房间，得学会像人一样全身协调、还得躲开障碍物，可一直缺这种现成的学习资料——以前要么只录小东西在空地方摆弄，要么得让真人穿上带传感器的昂贵装备，很难大量收集。这篇论文想了个便宜又省事的招：只用四台普通摄像头从周围不同角度拍摄，再靠软件自动重建，不用任何特殊服装或标记，就能把人的动作、大物体的位置和房间里的障碍布局一起准确录下来。他们用这办法攒了21个多小时的演示，涉及152种大物件和435种障碍场景，实验证明拿这些数据训练出来的机器人搬东西时更守规矩、更会躲障碍。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        想让机器人在堆满杂物的房间里搬运大件物品非常困难，主要是因为目前缺乏人类在复杂环境中搬运大件的教学动作数据，而且传统录制这类动作的设备极度昂贵。研究人员设计了一套只需几个普通摄像头就能低成本精准捕捉搬运过程的新方法，并顺势建立了一个海量的人类搬大件数据库。这样一来，不仅大幅降低了采集动作数据的门槛，还能让机器人更高效地学会如何在避开障碍物的同时搬稳大件物品。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        机器人要在堆满杂物的环境里搬大件东西，既不能撞到周围，又要搬得稳，但现实中很难找到足够多、贴近这种场景的学习材料，而且过去收集这类动作记录又贵又麻烦。这篇论文用四个普通摄像头拍摄人搬大物件的示范，自动还原人的动作、物件形状和位置以及周围障碍，不用穿专业动作捕捉服，也不用在物件上贴标记，整理出了大量场景受限的大物件搬运记录。这样一来，训练机器人学习避障和遵守空间限制就更容易，实验也显示这类记录能帮助机器人更合规地生成搬运动作。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                <p style="margin:4px 0;color:#777;font-size:13px;">备注: Project page: https://picksh.github.io/sloha-project</p>
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出SLoHa数据集——首个面向场景约束下大物体搬运的4D人体运动数据集，并首创无需动作捕捉服或物体标记的“民主化”低成本数据采集方案。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 采用四台外置摄像头多视角采集，结合现代三维重建先验与稀疏人工辅助对齐，在统一坐标系中恢复人体运动、物体几何与6D位姿轨迹及场景约束。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> SLoHa含21.4小时演示（152个大物体、435种障碍布局），场景条件化大物体搬运基准实验表明该数据集能提升符合约束的运动生成能力，验证了其在场景感知交互与具身应用研究中的有效性。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一个低成本的无标记动作采集流程，并构建了首个面向场景约束下全身大物体搬运的4D动作数据集SLoHa。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 仅依靠4台外部相机，结合三维几何重建先验与少量人工对齐，在统一空间中恢复无动捕服/标记点的人体姿态、物体6D轨迹及场景障碍物。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 实验构建了场景化大物体搬运基准，证明利用该数据集能显著改善并生成符合物理与场景避障约束的协调搬运动作。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出面向场景约束大物体搬运的数据集SLoHa及低成本、易扩展的“民主化”采集方案，无需动作捕捉服和物体标记。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 利用四路外置相机、现代重建先验和稀疏人工辅助对齐，在统一坐标系中恢复人体运动、物体几何与6D位姿轨迹及场景约束，并构建场景条件搬运基准。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 数据集包含21.4小时、152个大物体和435种障碍布局的示范，实验表明其可提升约束合规的运动生成，验证了场景感知交互研究及具身应用潜力。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Carrying large objects through cluttered environments is an important capability for robots in daily assistance, logistics, and workplaces, requiring coordinated whole-body motion, object control, and <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">obstacle avoidance</mark>. Yet learning this capability remains underexplored, partly due to the scarcity of suitable training data. Human demonstrations provide a valuable reference for robots to learn such coordinated behaviors. However, existing datasets primarily capture small-object interactions in unconstrained environments and often rely on expensive motion-capture systems that are difficult to scale, limiting the availability of scene-aware large-object demonstrations and hindering data-driven learning of this capability. To bridge this gap, we present SLoHa, a dataset for scene-constrained large-object handling, together with a democratic data acquisition solution that makes such demonstrations more accessible to collect. Using four exocentric cameras, modern reconstruction priors, and sparse human-assisted alignment, our pipeline recovers human motion, object geometry and 6D pose trajectories, and scene constraints in a shared coordinate system without specialized MoCap suits or object markers. SLoHa contains 21.4 hours of demonstrations involving 152 large objects and 435 obstacle layouts. We present a scene-conditioned large object handling benchmark. Experiments show that our dataset improves constraint-compliant motion generation, validating its effectiveness for studying scene-aware interaction and its potential use in embodied applications.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Lin2026261236192,
+      title={SLoHa: A 4D Human Locomotion Dataset of Scene-constrained Large-object Handling via a Democratic Data Acquisition Solution},
+      author={Anran Lin and Chenghong Li and Yiwei Zuo and Yanxi Du and Mutian Xu and Yebin Liu and Xiaoguang Han},
+      year={2026},
+      eprint={2612.36192v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.36192v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <div id="2612.36147v1" style="margin-bottom:30px;padding:18px 20px;border:1px solid #e2e6ea;border-radius:8px;background:#fafbfc;">
+            <h3 style="margin:0 0 10px 0;font-size:17px;line-height:1.4;">
+                20. <a href="http://arxiv.org/abs/2612.36147v1" style="color:#0b5cab;text-decoration:none;">Hydrodynamics-Aware Sim-to-Real Direct-Thruster Control for Underwater Robots under Coupled Motion and Flow Disturbances</a>
+            </h3>
+            <p style="margin:4px 0;color:#333;font-size:13.5px;line-height:1.6;"><strong>作者:</strong> Jining Yang, Likang Song, Haodong Lu, Hang Xu, Yanhe Tang, Dixia Fan</p>
+            <p style="margin:6px 0;color:#555;font-size:13px;">
+                <span style="background:#0b5cab;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">cs.RO (Robotics)</span>
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <strong>arXiv 编号:</strong> 2612.36147v1 &nbsp;|&nbsp; 首发日期: 2026-12-22 02:33 UTC
+            </p>
+            <p style="margin:4px 0;color:#555;font-size:13px;">
+                <a href="http://arxiv.org/abs/2612.36147v1" style="color:#0b5cab;">arXiv 详情页</a> &nbsp;|&nbsp;
+                <a href="https://arxiv.org/pdf/2612.36147v1" style="color:#0b5cab;">PDF 直达</a>
+            </p>
+            <p style="margin:8px 0 0 0;"><span style="background:#e6f4ea;color:#1e7a3c;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">相关度 1</span><span style="background:#ffe8a1;color:#7a4a00;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px;">key trajectory tracking</span></p>
+            
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · 免费模型</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        水下机器人按预定路线走时，常被水流冲得偏离航线，而且它自己一动还会搅动周围的水，传统控制方法很难在这种“机器动、水也动”的情况下走准。研究人员先在电脑仿真里训练出一个控制策略——用精细的水流模拟、实测的电机特性和大量随机变化的条件——让机器人直接根据传感器反馈给螺旋桨下指令。在一台装有八个螺旋桨的真实水下机器人上测试，这个策略比精心调好的传统控制器把位置误差降低了约24%到57%，而且换路线、换速度、换水流都不用重新调，一个策略全搞定。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · Gemini</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        水下机器人在复杂水流中航行时很容易被水冲歪，平时在电脑模拟里练得再好，一放到水下实测，推进器就会因为水流阻力和机械延迟而抓瞎，走不准路线。这项研究让机器人在电脑里提前体验真实的水流阻力和推进器脾气，学会边看前几秒的表现边动态调整推力。这么做的好处是，机器人一入水就能顶着复杂多变的水流稳稳按原定路线游，比以往的人工调参控制要精准平稳得多。
+                    </p>
+                </div>
+                
+                <div style="margin-top:12px;padding:14px 16px;background:#fffbe6;border:1.5px solid #ffd666;border-radius:8px;">
+                    <p style="margin:0 0 6px 0;font-size:13.5px;color:#ad6800;font-weight:bold;">大白话人话速读 · DeepSeek</p>
+                    <p style="margin:0;line-height:1.75;font-size:14.5px;color:#333;">
+                        水下机器人要按预定路线游动，但水流会一直把它推离航线，机器自身在水中的动作也很复杂，因此靠人工调好的传统控制方法很容易跑偏。这篇论文先在电脑里把水流的影响和机器自身的真实反应模拟得比较准确，训练出一个能根据当前情况直接发出推进指令的控制方法，再把它装到真机上使用。真机测试中，它的航线误差比人工调参的老办法最多低一半以上，并且同一个控制方法就能兼顾不同路线、不同速度和不同水流条件。
+                    </p>
+                </div>
+                
+            <div style="margin-top:14px;">
+                
+                
+                
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · 免费模型</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种水动力学感知的仿真到实物直接推力器控制策略，以单一学习策略在真实水下机器人上实现耦合运动与空间非均匀流扰动下的6自由度轨迹跟踪。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 策略以近期状态-动作历史为条件，结合CFD信息相对流模型、实测执行器动力学、渐进动力学随机化与时间指令正则化进行训练，完成从仿真到实物的直接推力器控制迁移。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在真实八推力器水下机器人的8种保留测试条件(2条轨迹×2种速度×2种流场)下，该策略相比调优的固定增益PID基线将位置均方根误差降低24.1%–57.4%，且每条轨迹-流场组合在0.25 m/s下的绝对降幅均大于0.10 m/s；消融实验表明时间历史与动力学随机化保障高需求条件下的任务完成率，时间指令正则化抑制指令时间波动。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · Gemini</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出了一种结合计算流体动力学模型与执行器真实特性的直接推进器端到端控制策略，实现了6自由度水下机器人在复杂水流扰动下的Sim-to-Real迁移与鲁棒跟踪。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 以历史状态与动作序列为输入，综合运用CFD相对流模型、实测推进器动态、渐进式动力学随机化和时域指令正则化在仿真环境中训练控制网络。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在真实8推进器水下机器人多工况测试中，该方法相比精调的PID基准将位置跟踪均方根误差降低了24.1%至57.4%，且在更高航速下改善尤为显著。</p>
+            </div>
+            
+            <div style="margin-top:12px;padding:12px 14px;background:#fff7ec;border-left:3px solid #d98324;border-radius:4px;">
+                <p style="margin:0 0 6px 0;font-size:12.5px;color:#d98324;text-transform:uppercase;letter-spacing:0.5px;">AI 精读要点 · DeepSeek</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>创新点:</strong> 提出一种直接输出推力指令的仿真到实物策略，能由单一学习策略在耦合运动与空间非均匀水流下实现六自由度水下轨迹跟踪。</p>
+                <p style="margin:0 0 4px 0;font-size:14px;color:#222;"><strong>方法:</strong> 该策略以近期状态和动作历史为输入，结合基于计算流体力学的相对流模型、实测执行器动力学、渐进动力学随机化和时间指令正则化进行训练，并在八推进器实物平台上评估。</p>
+                <p style="margin:0;font-size:14px;color:#222;"><strong>结论:</strong> 在八种留出工况下，该方法的位置均方根误差较调优PID基线降低24.1–57.4%；0.25 m/s工况下误差的绝对改善大于0.10 m/s工况，消融实验显示移除时间历史或动力学随机化会降低高要求工况的完成率，移除指令正则化则会增加指令的时序波动。</p>
+            </div>
+            
+                
+                <div style="margin-top:12px;padding:12px 14px;background:#ffffff;border-left:3px solid #0b5cab;border-radius:4px;">
+                    <p style="margin:0 0 6px 0;font-size:12.5px;color:#888;text-transform:uppercase;letter-spacing:0.5px;">Abstract</p>
+                    <p style="margin:0;line-height:1.75;font-size:14px;color:#222;text-align:justify;font-family:Georgia, 'Times New Roman', serif;">
+                        Direct-thruster policies map feedback directly to actuator commands, making physical deployment sensitive to hydrodynamic mismatch, actuator dynamics, and partially observed flow disturbances. We present a sim-to-real direct-thruster policy for six-degree-of-freedom (6-DoF) underwater <mark style="background:#fff3a3;padding:0 2px;border-radius:2px;">trajectory tracking</mark>. The policy conditions on recent state--action history and is trained with a computational-fluid-dynamics-informed relative-flow model, measured actuator dynamics, progressive dynamics randomization, and temporal command regularization. We evaluate the policy on a physical eight-thruster vehicle in eight held-out conditions comprising two trajectories, two reference speeds, and two flow settings. Across these conditions, the policy reduced position root-mean-square error by 24.1--57.4\% relative to a tuned fixed-gain proportional--integral--derivative (PID) baseline. Every trajectory--flow pair showed a larger absolute reduction at 0.25m/s than at 0.10m/s. In the recorded physical ablations, removing temporal history or dynamics randomization reduced completion in high-demand conditions, whereas removing command regularization increased temporal command variation. These results demonstrate direct-thruster sim-to-real tracking across coupled motion and spatially nonuniform flow using a single learned policy.
+                    </p>
+                </div>
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer;color:#0b5cab;font-size:13px;">BibTeX 引用(点击展开/折叠)</summary>
+                    <pre style="background:#2d2d2d;color:#e6e6e6;padding:12px;border-radius:6px;overflow-x:auto;
+                                font-size:12.5px;line-height:1.6;margin-top:8px;white-space:pre-wrap;word-break:break-all;">@misc{Yang2026261236147,
+      title={Hydrodynamics-Aware Sim-to-Real Direct-Thruster Control for Underwater Robots under Coupled Motion and Flow Disturbances},
+      author={Jining Yang and Likang Song and Haodong Lu and Hang Xu and Yanhe Tang and Dixia Fan},
+      year={2026},
+      eprint={2612.36147v1},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={http://arxiv.org/abs/2612.36147v1}
+}</pre>
+                </details>
+            </div>
+        </div>
+        
+        <p style="color:#999;font-size:12px;margin-top:24px;border-top:1px solid #eee;padding-top:12px;">
+            本页面由 arxiv_digest 定时任务自动生成, 数据来源于 arXiv 官方 API
+        </p>
+    </body>
+    </html>
+    
